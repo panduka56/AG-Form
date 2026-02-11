@@ -28,6 +28,8 @@ This is a lightweight internal tool with 2 pages. Vanilla HTML keeps it zero-dep
 AG-Form/
 ├── index.html        # Public stockist registration form
 ├── admin.html        # Password-protected admin dashboard
+├── assets/
+│   └── adamsgas-logo.svg  # Shared navbar logo + favicon
 ├── robots.txt        # Search engine block (Disallow: /)
 ├── vercel.json       # Deploy config + security headers
 ├── CLAUDE.md         # Claude Code project instructions
@@ -47,15 +49,22 @@ AG-Form/
 |---|---------|-----------|
 | 01 | Business Details | Company name, email, phone |
 | 02 | Address | Address, city, county, postcode, country |
-| 03 | Business Profile | Business type (dropdown), website |
-| 04 | Services & Pricing | Delivery/collection/exchange toggles, pricing model radios |
-| 05 | Product Range | Gas types (Propane/Butane/Patio/Leisure), cylinder sizes by type |
-| 06 | Opening Hours | Mon–Sun with open/closed toggles, time pickers, quick presets |
+| 03 | Business Profile | Business type, website, logo upload, optional additional depots/sub-stockists (hidden until enabled) |
+| 04 | Services & Pricing | Delivery/collection toggles, click-multiple checklist dropdowns (equipment + other gases), pricing model radios |
+| 05 | Product Range | Gas coverage (All Gases/CO2/Calor Gas Only), backend-matched gas categories, cylinder sizes |
+| 06 | Opening Hours | Mon–Sun with open/closed toggles, time pickers, quick presets (defaults to all closed; required: at least one open day) |
 | 07 | Payment Methods | Cash, Card, Contactless, Apple Pay, Google Pay, Bank Transfer |
 | 08 | Map Coordinates | Postcode lookup button (auto-fills lat/lng via Postcodes.io) |
 
-**Required fields**: Company name, email, phone, address, city, postcode, latitude, longitude.
+**Required fields**: Company name, email, phone, address, city, postcode, latitude, longitude, and opening hours (at least one open day).
 All other fields are optional.
+
+Interactive experience enhancements in `index.html`:
+
+- Desktop side assistant rail (instead of a top bar) with live completion %, required remaining, and section jump chips
+- “Jump to next required field” action for guided completion
+- Active/completed section highlighting while scrolling/focusing
+- Local draft autosave/restore (`localStorage` key: `adamsgas_stockist_draft_v1`)
 
 ### Admin Dashboard (`admin.html`)
 
@@ -64,7 +73,7 @@ Password-protected panel showing:
 - **Stats cards**: Total stockists, added today, added this week
 - **Searchable table**: Company, type, email, phone, city, postcode, service badges, pricing, products, date
 - **Actions**: Export CSV, delete individual entries, clear all
-- **Service badges**: Colour-coded indicators for Delivery (green), Collection (blue), Exchange (purple)
+- **Service badges**: Colour-coded indicators for Delivery (green), Collection (blue), Equipment (amber), Other Gases (teal)
 
 ---
 
@@ -88,13 +97,29 @@ Each submission is stored as a JSON object in `localStorage` under key `adamsgas
   "longitude": "1.083700",
   "businessType": "Garden Centre",
   "website": "https://example.co.uk",
+  "companyLogoData": "data:image/png;base64,...",
+  "companyLogoName": "example-logo.png",
+  "hasAdditionalLocations": true,
+  "depotLocations": [
+    {
+      "locationName": "North Depot",
+      "address1": "Unit 2, Industrial Estate",
+      "city": "Maidstone",
+      "postcode": "ME14 1XX",
+      "phone": "01622 000000",
+      "email": "north@example.co.uk",
+      "notes": "Covers Medway and nearby areas"
+    }
+  ],
   "offersDelivery": true,
   "deliveryRadius": "15",
   "offersCollection": true,
-  "offersExchange": false,
+  "equipmentSales": ["Welding equipment"],
+  "otherGasesSupplied": ["BOC", "Air Products"],
   "pricingModel": "Adams Gas RRP",
-  "gasTypes": ["Propane", "Butane", "Patio Gas"],
-  "cylinderSizes": ["Propane 13kg", "Propane 47kg", "Butane 7kg"],
+  "gasCoverage": "All Gases",
+  "gasTypes": ["Helium Canisters", "CO2 Bottles", "Argon Gas Bottles"],
+  "cylinderSizes": ["1.5kg", "10L", "50L"],
   "openingHours": {
     "mon": { "open": "09:00", "close": "17:00" },
     "tue": { "open": "09:00", "close": "17:00" },
@@ -119,6 +144,13 @@ Each submission is stored as a JSON object in `localStorage` under key `adamsgas
 | `--orange` | `#FB5A12` | Primary brand / buttons / accents |
 | `--orange-hover` | `#FF6E2E` | Button hover states |
 | `--orange-active` | `#E04E0E` | Button pressed states |
+
+### Logo & Favicon
+
+- Shared brand asset: `assets/adamsgas-logo.svg`
+- Used by both `index.html` and `admin.html` for:
+  - Navbar logo (`.navbar__logo`)
+  - Browser favicon (`<link rel="icon">`)
 
 ### Warm Neutrals
 
@@ -158,7 +190,7 @@ All grays have warm undertones to complement the orange:
 | Radio card | `.radio-card`, `.radio-card__label` | Pricing model selection |
 | Hours grid | `.hours-grid`, `.hours-row` | Opening hours day rows |
 | Conditional field | `.conditional-field` | Delivery radius (slides open) |
-| Service badge | `.badge--delivery/collection/exchange` | Admin table indicators |
+| Service badge | `.badge--delivery/collection/equipment/other-gases` | Admin table indicators |
 
 ---
 
@@ -221,6 +253,14 @@ python3 -m http.server 8000
 2. Replace the `HASH` constant in `admin.html` (in the auth gate `<script>` block)
 3. Redeploy: `vercel --prod`
 
+### Changing Logo or Favicon
+
+1. Replace `assets/adamsgas-logo.svg` with the new brand file (keep the same filename to avoid HTML changes)
+2. Verify both pages:
+   - `index.html` navbar + tab icon
+   - `admin.html` navbar + tab icon
+3. Redeploy: `vercel --prod`
+
 ### Adding a New Form Field
 
 1. **HTML**: Add the field markup in the appropriate section of `index.html`
@@ -233,14 +273,14 @@ python3 -m http.server 8000
 
 ### Adding a New Cylinder Size
 
-Add a new `.checkbox-card` inside the appropriate `.product-group` in section 05:
+Add a new `.checkbox-card` inside the **Cylinder Size** list in section 05:
 
 ```html
 <div class="checkbox-card">
-    <input type="checkbox" id="propaneNEW" name="cylinderSizes" value="Propane XXkg">
-    <label class="checkbox-card__label" for="propaneNEW">
+    <input type="checkbox" id="sizeNEW" name="cylinderSizes" value="XXL">
+    <label class="checkbox-card__label" for="sizeNEW">
         <span class="checkbox-card__check"><svg viewBox="0 0 12 12"><path d="M2 6l3 3 5-5"/></svg></span>
-        XXkg
+        XXL
     </label>
 </div>
 ```

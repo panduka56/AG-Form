@@ -5,6 +5,8 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <meta name="robots" content="noindex, nofollow, noarchive">
     <title>Adams Gas — Stockist Registration</title>
+    <link rel="icon" type="image/svg+xml" href="assets/adamsgas-logo.svg">
+    <link rel="shortcut icon" href="assets/adamsgas-logo.svg">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800&family=Plus+Jakarta+Sans:ital,wght@0,300;0,400;0,500;0,600;0,700;1,400&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
@@ -85,27 +87,13 @@
         .navbar__brand {
             display: flex;
             align-items: center;
-            gap: 14px;
             text-decoration: none;
         }
 
-        .navbar__flame {
-            width: 28px;
+        .navbar__logo {
             height: 34px;
-            flex-shrink: 0;
-        }
-
-        .navbar__name {
-            font-family: var(--font-display);
-            font-weight: 800;
-            font-size: 1.15rem;
-            color: var(--white);
-            letter-spacing: 0.5px;
-            text-transform: uppercase;
-        }
-
-        .navbar__name span {
-            color: var(--orange);
+            width: auto;
+            display: block;
         }
 
         .navbar__tag {
@@ -127,59 +115,53 @@
            ============================================ */
         .hero {
             position: relative;
-            padding: 140px clamp(24px, 5vw, 60px) 120px;
+            padding: 112px clamp(24px, 5vw, 60px) 52px;
             background: var(--black);
             overflow: hidden;
-            min-height: 380px;
+            min-height: 250px;
         }
 
         .hero::before {
             content: '';
             position: absolute;
-            top: 0;
-            left: 0;
-            right: 0;
-            bottom: 0;
+            inset: 0;
             background:
-                radial-gradient(ellipse 80% 60% at 70% 20%, rgba(251, 90, 18, 0.13) 0%, transparent 55%),
-                radial-gradient(ellipse 40% 40% at 85% 60%, rgba(245, 158, 11, 0.06) 0%, transparent 60%),
-                radial-gradient(ellipse 60% 80% at 20% 80%, rgba(251, 90, 18, 0.06) 0%, transparent 50%);
+                radial-gradient(ellipse 70% 60% at 80% 8%, rgba(251, 90, 18, 0.17) 0%, transparent 60%),
+                radial-gradient(ellipse 40% 60% at 18% 90%, rgba(245, 158, 11, 0.08) 0%, transparent 58%);
         }
 
-        /* Diagonal accent stripes */
         .hero__stripes {
             position: absolute;
-            top: -20%;
-            right: -5%;
-            width: 45%;
-            height: 140%;
-            opacity: 0.04;
-            transform: rotate(-12deg);
+            top: -10%;
+            right: 4%;
+            width: 32%;
+            height: 112%;
+            opacity: 0.05;
+            transform: rotate(-14deg);
             background: repeating-linear-gradient(
                 90deg,
                 var(--orange) 0px,
-                var(--orange) 3px,
-                transparent 3px,
-                transparent 28px
+                var(--orange) 2px,
+                transparent 2px,
+                transparent 24px
             );
             pointer-events: none;
         }
 
-        /* Angular bottom edge */
         .hero__angle {
             position: absolute;
             bottom: -1px;
             left: 0;
             right: 0;
-            height: 80px;
+            height: 34px;
             background: var(--off-white);
-            clip-path: polygon(0 100%, 100% 40%, 100% 100%);
+            clip-path: polygon(0 100%, 100% 0, 100% 100%);
         }
 
         .hero__content {
             position: relative;
             z-index: 2;
-            max-width: 680px;
+            max-width: 900px;
         }
 
         .hero__eyebrow {
@@ -209,21 +191,22 @@
         .hero__title {
             font-family: var(--font-display);
             font-weight: 800;
-            font-size: clamp(2rem, 5vw, 3.2rem);
-            line-height: 1.1;
+            font-size: clamp(1.9rem, 4.6vw, 3rem);
+            line-height: 1.08;
             color: var(--white);
-            margin-bottom: 18px;
+            margin-bottom: 12px;
+            max-width: 620px;
             opacity: 0;
             transform: translateY(20px);
             animation: fadeUp 0.6s ease forwards 0.35s;
         }
 
         .hero__subtitle {
-            font-size: 1.05rem;
+            font-size: 0.98rem;
             font-weight: 400;
-            color: rgba(255,255,255,0.5);
-            line-height: 1.65;
-            max-width: 520px;
+            color: rgba(255,255,255,0.64);
+            line-height: 1.6;
+            max-width: 620px;
             opacity: 0;
             transform: translateY(20px);
             animation: fadeUp 0.6s ease forwards 0.5s;
@@ -235,12 +218,188 @@
         .form-wrapper {
             position: relative;
             z-index: 10;
-            max-width: 760px;
-            margin: -50px auto 60px;
+            max-width: 1240px;
+            margin: -20px auto 60px;
             padding: 0 clamp(16px, 4vw, 40px);
+            display: grid;
+            grid-template-columns: minmax(242px, 280px) minmax(0, 1fr);
+            gap: 18px;
+            align-items: start;
             opacity: 0;
             transform: translateY(30px);
             animation: fadeUp 0.7s ease forwards 0.6s;
+        }
+
+        .experience-panel {
+            position: sticky;
+            top: 82px;
+            z-index: 15;
+            padding: 18px 16px 16px;
+            border-radius: 18px;
+            background:
+                linear-gradient(180deg, #1c1915 0%, #100d0a 100%);
+            border: 1px solid rgba(255,255,255,0.08);
+            box-shadow: 0 12px 28px rgba(12, 10, 8, 0.24);
+        }
+
+        .experience-panel__top {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 10px;
+            align-items: start;
+        }
+
+        .experience-stat {
+            display: flex;
+            flex-direction: column;
+            gap: 2px;
+        }
+
+        .experience-stat__label {
+            font-family: var(--font-mono);
+            font-size: 0.62rem;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            color: rgba(255,255,255,0.58);
+        }
+
+        .experience-stat strong {
+            font-family: var(--font-display);
+            font-size: 1.22rem;
+            font-weight: 700;
+            color: var(--white);
+            line-height: 1.1;
+        }
+
+        .experience-progress {
+            height: 7px;
+            border-radius: 999px;
+            background: rgba(255,255,255,0.16);
+            overflow: hidden;
+        }
+
+        .experience-progress__fill {
+            display: block;
+            width: 0;
+            height: 100%;
+            background: linear-gradient(90deg, var(--orange) 0%, var(--orange-hover) 100%);
+            transition: width 0.3s ease;
+        }
+
+        .experience-actions {
+            margin-top: 12px;
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+            align-items: stretch;
+        }
+
+        .experience-btn {
+            height: 38px;
+            width: 100%;
+            padding: 0 14px;
+            font-family: var(--font-display);
+            font-size: 0.76rem;
+            font-weight: 600;
+            color: var(--white);
+            border: 1px solid transparent;
+            border-radius: 999px;
+            background: linear-gradient(90deg, var(--orange-active), var(--orange));
+            cursor: pointer;
+            transition: all 0.2s ease;
+            white-space: nowrap;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .experience-btn:hover {
+            background: linear-gradient(90deg, #cf470c, var(--orange-hover));
+            box-shadow: 0 8px 18px rgba(251, 90, 18, 0.24);
+        }
+
+        .experience-btn:focus-visible {
+            outline: none;
+            box-shadow: 0 0 0 3px var(--orange-glow);
+        }
+
+        .draft-status {
+            font-size: 0.7rem;
+            color: rgba(255,255,255,0.62);
+            line-height: 1.3;
+            text-align: left;
+        }
+
+        .experience-sections {
+            margin-top: 14px;
+            display: grid;
+            gap: 4px;
+            border-left: 1px solid rgba(255,255,255,0.14);
+            padding-left: 12px;
+        }
+
+        .experience-chip {
+            min-height: 34px;
+            border: none;
+            border-radius: 10px;
+            padding: 8px 8px 8px 16px;
+            background: transparent;
+            color: rgba(255,255,255,0.72);
+            font-family: var(--font-body);
+            font-size: 0.72rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.2s ease;
+            white-space: normal;
+            text-align: left;
+            position: relative;
+            line-height: 1.2;
+        }
+
+        .experience-chip::before {
+            content: '';
+            position: absolute;
+            width: 8px;
+            height: 8px;
+            border-radius: 50%;
+            border: 1.5px solid rgba(255,255,255,0.42);
+            background: #191612;
+            left: -17px;
+            top: 50%;
+            transform: translateY(-50%);
+            transition: all 0.2s ease;
+        }
+
+        .experience-chip:hover {
+            color: var(--white);
+            background: rgba(255,255,255,0.07);
+        }
+
+        .experience-chip.is-active {
+            color: var(--white);
+            background: rgba(251, 90, 18, 0.2);
+        }
+
+        .experience-chip.is-active::before {
+            border-color: var(--orange);
+            background: var(--orange);
+        }
+
+        .experience-chip.is-complete {
+            color: #DDF6EA;
+            background: rgba(48, 164, 108, 0.22);
+        }
+
+        .experience-chip.is-complete::before {
+            border-color: var(--success);
+            background: var(--success);
+        }
+
+        .experience-chip.is-required::after {
+            content: '*';
+            margin-left: 4px;
+            color: var(--orange);
         }
 
         .form-card {
@@ -255,11 +414,23 @@
            FORM SECTIONS
            ============================================ */
         .form-section {
+            position: relative;
             padding: 36px clamp(24px, 5vw, 44px);
+            transition: background 0.25s ease, box-shadow 0.25s ease;
         }
 
         .form-section + .form-section {
             border-top: 1px solid var(--border-gray);
+        }
+
+        .form-section--active {
+            background:
+                linear-gradient(90deg, rgba(251, 90, 18, 0.06) 0%, rgba(251, 90, 18, 0.015) 38%, transparent 100%);
+        }
+
+        .form-section--done .section-number {
+            color: var(--success);
+            background: var(--success-bg);
         }
 
         .section-header {
@@ -412,6 +583,171 @@
             padding-right: 40px;
         }
 
+        .multi-select {
+            position: relative;
+        }
+
+        .multi-select__summary {
+            list-style: none;
+            width: 100%;
+            min-height: 54px;
+            padding: 14px 44px 14px 18px;
+            font-family: var(--font-body);
+            font-size: 0.95rem;
+            font-weight: 500;
+            color: var(--black);
+            background: var(--white);
+            border: 2px solid var(--border-gray);
+            border-radius: var(--radius-md);
+            cursor: pointer;
+            position: relative;
+            transition: all 0.2s ease;
+            display: flex;
+            align-items: center;
+            line-height: 1.35;
+        }
+
+        .multi-select__summary::-webkit-details-marker {
+            display: none;
+        }
+
+        .multi-select__summary::after {
+            content: '';
+            position: absolute;
+            right: 16px;
+            top: 50%;
+            width: 12px;
+            height: 8px;
+            transform: translateY(-50%);
+            background-image: url("data:image/svg+xml,%3Csvg width='12' height='8' viewBox='0 0 12 8' fill='none' xmlns='http://www.w3.org/2000/svg'%3E%3Cpath d='M1 1.5L6 6.5L11 1.5' stroke='%236E6E6E' stroke-width='1.5' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");
+            background-repeat: no-repeat;
+            background-position: center;
+            transition: transform 0.2s ease;
+        }
+
+        .multi-select__summary.is-placeholder {
+            color: #AAA59D;
+            font-weight: 400;
+        }
+
+        .multi-select__summary:hover {
+            border-color: #B8B3AB;
+        }
+
+        .multi-select[open] .multi-select__summary {
+            border-color: var(--orange);
+            box-shadow: 0 0 0 4px var(--orange-glow);
+        }
+
+        .multi-select[open] .multi-select__summary::after {
+            transform: translateY(-50%) rotate(180deg);
+        }
+
+        .multi-select__menu {
+            margin-top: 8px;
+            background: var(--white);
+            border: 1.5px solid var(--border-gray);
+            border-radius: var(--radius-md);
+            padding: 8px;
+            max-height: 220px;
+            overflow-y: auto;
+            display: grid;
+            gap: 4px;
+        }
+
+        .multi-select__option {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            padding: 9px 10px;
+            border-radius: var(--radius-sm);
+            font-size: 0.86rem;
+            color: var(--dark-gray);
+            cursor: pointer;
+            transition: background 0.15s ease;
+        }
+
+        .multi-select__option:hover {
+            background: var(--off-white);
+        }
+
+        .multi-select__option input[type="checkbox"] {
+            accent-color: var(--orange);
+            width: 16px;
+            height: 16px;
+            margin: 0;
+            flex-shrink: 0;
+        }
+
+        .field__input--file {
+            height: auto;
+            min-height: 54px;
+            padding: 11px 12px;
+            line-height: 1.3;
+        }
+
+        .field__input--file::file-selector-button {
+            margin-right: 10px;
+            padding: 7px 11px;
+            border: 1px solid rgba(251, 90, 18, 0.25);
+            border-radius: var(--radius-sm);
+            font-family: var(--font-display);
+            font-size: 0.74rem;
+            font-weight: 600;
+            color: var(--orange);
+            background: rgba(251, 90, 18, 0.08);
+            cursor: pointer;
+        }
+
+        .logo-preview {
+            margin-top: 12px;
+            display: flex;
+            gap: 12px;
+            align-items: center;
+            background: var(--off-white);
+            border: 1px solid var(--border-gray);
+            border-radius: var(--radius-md);
+            padding: 10px 12px;
+        }
+
+        .logo-preview__image {
+            width: 54px;
+            height: 54px;
+            object-fit: contain;
+            background: var(--white);
+            border: 1px solid var(--border-gray);
+            border-radius: var(--radius-sm);
+            padding: 6px;
+            flex-shrink: 0;
+        }
+
+        .logo-preview__meta {
+            display: flex;
+            flex-direction: column;
+            gap: 6px;
+            min-width: 0;
+        }
+
+        .logo-preview__name {
+            font-size: 0.75rem;
+            color: var(--dark-gray);
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
+            max-width: 260px;
+        }
+
+        .logo-preview__remove {
+            width: fit-content;
+            border: none;
+            background: transparent;
+            color: var(--error);
+            font-size: 0.72rem;
+            font-weight: 600;
+            cursor: pointer;
+            padding: 0;
+        }
+
         /* ============================================
            TOGGLE SWITCHES
            ============================================ */
@@ -516,6 +852,76 @@
             padding: 0 20px 18px;
         }
 
+        .conditional-field--stacked.conditional-field--visible {
+            max-height: 1600px;
+            padding: 0 20px 18px;
+        }
+
+        .depot-list {
+            display: grid;
+            gap: 10px;
+        }
+
+        .depot-item {
+            border: 1px solid var(--border-gray);
+            border-radius: var(--radius-md);
+            background: var(--white);
+            padding: 12px;
+        }
+
+        .depot-item__head {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 10px;
+            margin-bottom: 8px;
+        }
+
+        .depot-item__title {
+            font-family: var(--font-mono);
+            font-size: 0.7rem;
+            letter-spacing: 0.8px;
+            text-transform: uppercase;
+            color: var(--mid-gray);
+            font-weight: 600;
+        }
+
+        .depot-item__remove {
+            border: 1px solid rgba(229, 72, 77, 0.25);
+            background: rgba(229, 72, 77, 0.08);
+            color: var(--error);
+            border-radius: 999px;
+            padding: 4px 10px;
+            font-size: 0.72rem;
+            font-weight: 600;
+            cursor: pointer;
+        }
+
+        .depot-item__remove:hover {
+            background: rgba(229, 72, 77, 0.14);
+        }
+
+        .depot-add {
+            margin-top: 10px;
+        }
+
+        .depot-add__btn {
+            height: 34px;
+            border: 1px dashed rgba(251, 90, 18, 0.45);
+            border-radius: 999px;
+            background: rgba(251, 90, 18, 0.08);
+            color: var(--orange);
+            font-family: var(--font-display);
+            font-size: 0.76rem;
+            font-weight: 600;
+            padding: 0 14px;
+            cursor: pointer;
+        }
+
+        .depot-add__btn:hover {
+            background: rgba(251, 90, 18, 0.14);
+        }
+
         /* ============================================
            CHECKBOX CARDS
            ============================================ */
@@ -589,6 +995,16 @@
         }
 
         .checkbox-card input:checked + .checkbox-card__label .checkbox-card__check svg {
+            opacity: 1;
+        }
+
+        .checkbox-card input:disabled + .checkbox-card__label {
+            opacity: 0.5;
+            cursor: not-allowed;
+            background: var(--light-gray);
+        }
+
+        .checkbox-card input:disabled:checked + .checkbox-card__label {
             opacity: 1;
         }
 
@@ -722,6 +1138,11 @@
             overflow: hidden;
         }
 
+        .hours-grid--error {
+            border-color: var(--error);
+            box-shadow: 0 0 0 4px rgba(229, 72, 77, 0.08);
+        }
+
         .hours-row {
             display: flex;
             align-items: center;
@@ -822,6 +1243,20 @@
             background: rgba(251, 90, 18, 0.04);
         }
 
+        .hours-error {
+            display: none;
+            font-size: 0.74rem;
+            font-weight: 500;
+            color: var(--error);
+            margin-top: 10px;
+            padding-left: 2px;
+        }
+
+        .hours-error--visible {
+            display: block;
+            animation: shake 0.3s ease;
+        }
+
         /* Subsection labels */
         .subsection-label {
             font-family: var(--font-body);
@@ -837,6 +1272,70 @@
             margin-top: -8px;
             margin-bottom: 14px;
             line-height: 1.4;
+        }
+
+        .product-tools {
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            gap: 8px;
+            margin: 0 0 12px;
+        }
+
+        .product-tools__btn {
+            height: 32px;
+            padding: 0 12px;
+            border: 1.5px solid var(--border-gray);
+            border-radius: 999px;
+            background: var(--white);
+            font-family: var(--font-body);
+            font-size: 0.74rem;
+            font-weight: 600;
+            color: var(--dark-gray);
+            cursor: pointer;
+            transition: all 0.2s ease;
+        }
+
+        .product-tools__btn:hover {
+            border-color: var(--orange);
+            color: var(--orange);
+            background: rgba(251, 90, 18, 0.06);
+        }
+
+        .product-tools__btn:disabled {
+            opacity: 0.45;
+            cursor: not-allowed;
+            border-style: solid;
+        }
+
+        .product-tools__search {
+            flex: 1;
+            min-width: 220px;
+            height: 34px;
+            padding: 0 12px;
+            border: 1.5px solid var(--border-gray);
+            border-radius: 10px;
+            font-family: var(--font-body);
+            font-size: 0.78rem;
+            color: var(--black);
+            background: var(--white);
+            outline: none;
+            transition: all 0.2s ease;
+        }
+
+        .product-tools__search:focus {
+            border-color: var(--orange);
+            box-shadow: 0 0 0 3px var(--orange-glow);
+        }
+
+        .product-tools__search:disabled {
+            opacity: 0.5;
+            cursor: not-allowed;
+            background: var(--light-gray);
+        }
+
+        .checkbox-card--hidden {
+            display: none;
         }
 
         /* ============================================
@@ -1196,22 +1695,150 @@
             animation: fieldGlow 0.6s ease;
         }
 
+        .field__input--spotlight {
+            animation: fieldSpotlight 0.9s ease;
+        }
+
         @keyframes fieldGlow {
             0%   { box-shadow: 0 0 0 4px rgba(48, 164, 108, 0.2); background: rgba(48, 164, 108, 0.06); }
             100% { box-shadow: 0 0 0 4px transparent; background: var(--light-gray); }
         }
 
+        @keyframes fieldSpotlight {
+            0%   { box-shadow: 0 0 0 0 rgba(251, 90, 18, 0.25); }
+            45%  { box-shadow: 0 0 0 8px rgba(251, 90, 18, 0.18); }
+            100% { box-shadow: 0 0 0 0 rgba(251, 90, 18, 0); }
+        }
+
         /* ============================================
            RESPONSIVE
            ============================================ */
-        @media (max-width: 579px) {
+        @media (max-width: 1080px) {
             .hero {
-                padding: 120px 24px 100px;
-                min-height: 300px;
+                padding: 106px clamp(20px, 4vw, 34px) 44px;
+                min-height: 220px;
             }
 
             .hero__title {
-                font-size: 1.85rem;
+                font-size: clamp(1.9rem, 5.4vw, 2.6rem);
+            }
+
+            .form-wrapper {
+                grid-template-columns: 1fr;
+                gap: 14px;
+                max-width: 860px;
+                margin: -10px auto 56px;
+            }
+
+            .form-card {
+                order: 1;
+            }
+
+            .experience-panel {
+                order: 2;
+                position: static;
+                top: auto;
+                padding: 14px;
+            }
+
+            .experience-panel__top {
+                grid-template-columns: auto 1fr auto;
+                gap: 10px;
+                align-items: center;
+            }
+
+            .experience-actions {
+                flex-direction: row;
+                align-items: center;
+                justify-content: space-between;
+            }
+
+            .experience-btn {
+                width: auto;
+                height: 34px;
+                padding: 0 12px;
+            }
+
+            .draft-status {
+                text-align: right;
+            }
+
+            .experience-sections {
+                border-left: none;
+                padding-left: 0;
+                display: flex;
+                flex-wrap: wrap;
+                gap: 8px;
+            }
+
+            .experience-chip {
+                min-height: 30px;
+                border-radius: 999px;
+                padding: 0 10px;
+                border: 1px solid rgba(255,255,255,0.16);
+                white-space: nowrap;
+            }
+
+            .experience-chip::before {
+                display: none;
+            }
+        }
+
+        @media (max-width: 579px) {
+            .hero {
+                padding: 96px 20px 34px;
+                min-height: 206px;
+            }
+
+            .hero__stripes {
+                display: none;
+            }
+
+            .hero__title {
+                font-size: 1.82rem;
+                max-width: 100%;
+            }
+
+            .hero__subtitle {
+                font-size: 0.92rem;
+                line-height: 1.5;
+            }
+
+            .hero__angle {
+                height: 24px;
+            }
+
+            .form-wrapper {
+                margin: -6px auto 46px;
+                padding: 0 12px;
+            }
+
+            .experience-panel__top {
+                grid-template-columns: 1fr;
+                gap: 8px;
+            }
+
+            .experience-progress {
+                order: 3;
+            }
+
+            .experience-actions {
+                flex-direction: column;
+                align-items: stretch;
+                gap: 8px;
+            }
+
+            .experience-btn {
+                width: 100%;
+                justify-content: center;
+            }
+
+            .draft-status {
+                text-align: left;
+            }
+
+            .experience-sections {
+                display: none;
             }
 
             .form-section {
@@ -1285,11 +1912,7 @@
     <!-- ========== NAVBAR ========== -->
     <nav class="navbar">
         <a href="#" class="navbar__brand">
-            <svg class="navbar__flame" viewBox="0 0 28 34" fill="none" xmlns="http://www.w3.org/2000/svg">
-                <path d="M14 0C14 0 5.5 10 5.5 18.5C5.5 23.2 8.8 27 14 28.5C14 28.5 10 24 12 19C13.5 15.2 18 13 18 13C18 13 16 17 17.5 20C19 23 20 25 17 28.5C22.2 27 25.5 23.2 25.5 18.5C25.5 10 14 0 14 0Z" fill="#FB5A12"/>
-                <path d="M14 34C14 34 9 30.5 10.5 26C11.5 23 14 22 14 22C14 22 15 24 15.5 26C16.2 28.5 14 34 14 34Z" fill="#FF8C42" opacity="0.8"/>
-            </svg>
-            <span class="navbar__name">Adams <span>Gas</span></span>
+            <img class="navbar__logo" src="assets/adamsgas-logo.svg" alt="Adams Gas">
         </a>
         <span class="navbar__tag">Stockist Portal</span>
     </nav>
@@ -1300,17 +1923,38 @@
         <div class="hero__angle"></div>
         <div class="hero__content">
             <div class="hero__eyebrow">Stockist Registration</div>
-            <h1 class="hero__title">Register Your<br>Business Location</h1>
+            <h1 class="hero__title">Register Your Business Location</h1>
             <p class="hero__subtitle">Complete the form below to add your business to the Adams Gas stockist directory. Your details will appear on our website to help customers find you.</p>
         </div>
     </section>
 
     <!-- ========== FORM ========== -->
     <div class="form-wrapper">
+        <div class="experience-panel" id="experiencePanel">
+            <div class="experience-panel__top">
+                <div class="experience-stat">
+                    <span class="experience-stat__label">Completion</span>
+                    <strong id="completionPercent">0%</strong>
+                </div>
+                <div class="experience-progress" aria-hidden="true">
+                    <span class="experience-progress__fill" id="completionFill"></span>
+                </div>
+                <div class="experience-stat">
+                    <span class="experience-stat__label">Required Left</span>
+                    <strong id="requiredRemaining">9</strong>
+                </div>
+            </div>
+            <div class="experience-actions">
+                <button type="button" class="experience-btn" id="btnNextRequired">Jump to next required field (9 left)</button>
+                <span class="draft-status" id="draftStatus" aria-live="polite">Draft not saved yet</span>
+            </div>
+            <div class="experience-sections" id="sectionJump"></div>
+        </div>
+
         <form class="form-card" id="stockistForm" novalidate>
 
             <!-- Section 1: Business Details -->
-            <div class="form-section">
+            <div class="form-section" id="section-business-details" data-section-label="Business Details" data-required-section="true">
                 <div class="section-header">
                     <div class="section-header__left">
                         <div class="section-number">01</div>
@@ -1355,7 +1999,7 @@
             </div>
 
             <!-- Section 2: Address -->
-            <div class="form-section">
+            <div class="form-section" id="section-address" data-section-label="Address" data-required-section="true">
                 <div class="section-header">
                     <div class="section-header__left">
                         <div class="section-number">02</div>
@@ -1420,7 +2064,7 @@
             </div>
 
             <!-- Section 3: Business Profile -->
-            <div class="form-section">
+            <div class="form-section" id="section-business-profile" data-section-label="Business Profile" data-required-section="false">
                 <div class="section-header">
                     <div class="section-header__left">
                         <div class="section-number">03</div>
@@ -1446,6 +2090,10 @@
                                 <option value="Farm Shop">Farm Shop</option>
                                 <option value="DIY Store">DIY Store</option>
                                 <option value="Convenience Store">Convenience Store</option>
+                                <option value="Tool Supplier">Tool Supplier</option>
+                                <option value="Welding Equipment Supplier">Welding Equipment Supplier</option>
+                                <option value="Tool Hire">Tool Hire</option>
+                                <option value="Bottled Gas Supplier">Bottled Gas Supplier</option>
                                 <option value="Other">Other</option>
                             </select>
                         </div>
@@ -1459,11 +2107,48 @@
                                    placeholder="e.g. https://www.example.co.uk">
                         </div>
                     </div>
+
+                    <div class="field">
+                        <label class="field__label" for="companyLogo">
+                            Upload Company Logo
+                            <span class="field__hint">Upload PNG, JPG, WEBP or SVG to display in admin listings</span>
+                        </label>
+                        <input type="file" class="field__input field__input--file" id="companyLogo" name="companyLogo" accept=".png,.jpg,.jpeg,.webp,.svg,image/*">
+                        <input type="hidden" id="companyLogoData" name="companyLogoData">
+                        <input type="hidden" id="companyLogoName" name="companyLogoName">
+                        <div class="logo-preview" id="logoPreview" style="display:none;">
+                            <img id="logoPreviewImage" class="logo-preview__image" alt="Company logo preview">
+                            <div class="logo-preview__meta">
+                                <span id="logoPreviewName" class="logo-preview__name"></span>
+                                <button type="button" class="logo-preview__remove" id="btnRemoveLogo">Remove</button>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="toggle-group" style="margin-top: 10px;">
+                        <div class="toggle-row">
+                            <div class="toggle-row__left">
+                                <span class="toggle-row__label">Additional Depots / Sub-Stockists</span>
+                                <span class="toggle-row__hint">Enable this if you operate extra service locations outside the main address</span>
+                            </div>
+                            <label class="toggle">
+                                <input type="checkbox" id="hasAdditionalLocations" name="hasAdditionalLocations">
+                                <span class="toggle__track"></span>
+                            </label>
+                        </div>
+                        <div class="conditional-field conditional-field--stacked" id="additionalLocationsField">
+                            <div class="subsection-hint" style="margin-top: 8px;">Add each additional depot or sub-stockist location. Captures extra points for the directory without adding friction to the main form.</div>
+                            <div class="depot-list" id="depotList"></div>
+                            <div class="depot-add">
+                                <button type="button" class="depot-add__btn" id="btnAddDepot">+ Add location</button>
+                            </div>
+                        </div>
+                    </div>
                 </div>
             </div>
 
             <!-- Section 4: Services & Pricing -->
-            <div class="form-section">
+            <div class="form-section" id="section-services-pricing" data-section-label="Services &amp; Pricing" data-required-section="false">
                 <div class="section-header">
                     <div class="section-header__left">
                         <div class="section-number">04</div>
@@ -1503,15 +2188,45 @@
                             <span class="toggle__track"></span>
                         </label>
                     </div>
-                    <div class="toggle-row">
-                        <div class="toggle-row__left">
-                            <span class="toggle-row__label">Cylinder Exchange</span>
-                            <span class="toggle-row__hint">Accept empty cylinders in exchange for full ones?</span>
-                        </div>
-                        <label class="toggle">
-                            <input type="checkbox" id="offersExchange" name="offersExchange">
-                            <span class="toggle__track"></span>
+                </div>
+
+                <div class="field-row field-row--two" style="margin-top: 18px;">
+                    <div class="field">
+                        <label class="field__label">
+                            Equipment Sales
+                            <span class="field__hint">Select one or more options</span>
                         </label>
+                        <details class="multi-select" id="equipmentSales">
+                            <summary class="multi-select__summary is-placeholder" data-placeholder="Select one or more options">
+                                Select one or more options
+                            </summary>
+                            <div class="multi-select__menu">
+                                <label class="multi-select__option"><input type="checkbox" name="equipmentSales" value="Welding equipment"><span>Welding equipment</span></label>
+                                <label class="multi-select__option"><input type="checkbox" name="equipmentSales" value="Propane equipment"><span>Propane equipment</span></label>
+                                <label class="multi-select__option"><input type="checkbox" name="equipmentSales" value="Butane equipment"><span>Butane equipment</span></label>
+                                <label class="multi-select__option"><input type="checkbox" name="equipmentSales" value="Hydroponics equipment"><span>Hydroponics equipment</span></label>
+                                <label class="multi-select__option"><input type="checkbox" name="equipmentSales" value="Balloon decorating equipment"><span>Balloon decorating equipment</span></label>
+                            </div>
+                        </details>
+                    </div>
+                    <div class="field">
+                        <label class="field__label">
+                            Other Gases Supplied
+                            <span class="field__hint">Select one or more options</span>
+                        </label>
+                        <details class="multi-select" id="otherGasesSupplied">
+                            <summary class="multi-select__summary is-placeholder" data-placeholder="Select one or more options">
+                                Select one or more options
+                            </summary>
+                            <div class="multi-select__menu">
+                                <label class="multi-select__option"><input type="checkbox" name="otherGasesSupplied" value="BOC"><span>BOC</span></label>
+                                <label class="multi-select__option"><input type="checkbox" name="otherGasesSupplied" value="Air Products"><span>Air Products</span></label>
+                                <label class="multi-select__option"><input type="checkbox" name="otherGasesSupplied" value="Air Liquide"><span>Air Liquide</span></label>
+                                <label class="multi-select__option"><input type="checkbox" name="otherGasesSupplied" value="Hobby Weld"><span>Hobby Weld</span></label>
+                                <label class="multi-select__option"><input type="checkbox" name="otherGasesSupplied" value="Flogas"><span>Flogas</span></label>
+                                <label class="multi-select__option"><input type="checkbox" name="otherGasesSupplied" value="Own brand fuel gases"><span>Own brand fuel gases</span></label>
+                            </div>
+                        </details>
                     </div>
                 </div>
 
@@ -1552,153 +2267,230 @@
             </div>
 
             <!-- Section 5: Product Range -->
-            <div class="form-section">
+            <div class="form-section" id="section-product-range" data-section-label="Product Range" data-required-section="false">
                 <div class="section-header">
                     <div class="section-header__left">
                         <div class="section-number">05</div>
                         <h2 class="section-title">Product Range</h2>
                     </div>
                 </div>
+                <div class="subsection-hint" style="margin-top: -6px; margin-bottom: 16px;">Ensure selected range ties up with your stockist website listing.</div>
 
-                <div class="subsection-label">Gas Types Stocked</div>
-                <div class="checkbox-grid" style="margin-bottom: 28px;">
-                    <div class="checkbox-card">
-                        <input type="checkbox" id="gasPropane" name="gasTypes" value="Propane">
-                        <label class="checkbox-card__label" for="gasPropane">
-                            <span class="checkbox-card__check"><svg viewBox="0 0 12 12"><path d="M2 6l3 3 5-5"/></svg></span>
-                            Propane
+                <div class="subsection-label">All Gases / CO2</div>
+                <div class="subsection-hint">Choose whether this stockist offers all gases, CO2-only, or Calor-only. Selecting a single-gas option locks category choices to match.</div>
+                <div class="radio-group radio-group--inline" style="margin-bottom: 24px;">
+                    <div class="radio-card">
+                        <input type="radio" name="gasCoverage" id="gasCoverageAll" value="All Gases" checked>
+                        <label class="radio-card__label" for="gasCoverageAll">
+                            <span class="radio-card__dot"></span>
+                            <span class="radio-card__text">
+                                <span class="radio-card__title">All Gases</span>
+                                <span class="radio-card__desc">Full gas range available</span>
+                            </span>
                         </label>
                     </div>
-                    <div class="checkbox-card">
-                        <input type="checkbox" id="gasButane" name="gasTypes" value="Butane">
-                        <label class="checkbox-card__label" for="gasButane">
-                            <span class="checkbox-card__check"><svg viewBox="0 0 12 12"><path d="M2 6l3 3 5-5"/></svg></span>
-                            Butane
+                    <div class="radio-card">
+                        <input type="radio" name="gasCoverage" id="gasCoverageCO2" value="CO2">
+                        <label class="radio-card__label" for="gasCoverageCO2">
+                            <span class="radio-card__dot"></span>
+                            <span class="radio-card__text">
+                                <span class="radio-card__title">CO2</span>
+                                <span class="radio-card__desc">CO2-focused stockist</span>
+                            </span>
                         </label>
                     </div>
-                    <div class="checkbox-card">
-                        <input type="checkbox" id="gasPatio" name="gasTypes" value="Patio Gas">
-                        <label class="checkbox-card__label" for="gasPatio">
-                            <span class="checkbox-card__check"><svg viewBox="0 0 12 12"><path d="M2 6l3 3 5-5"/></svg></span>
-                            Patio Gas
-                        </label>
-                    </div>
-                    <div class="checkbox-card">
-                        <input type="checkbox" id="gasLeisure" name="gasTypes" value="Leisure Gas">
-                        <label class="checkbox-card__label" for="gasLeisure">
-                            <span class="checkbox-card__check"><svg viewBox="0 0 12 12"><path d="M2 6l3 3 5-5"/></svg></span>
-                            Leisure Gas
+                    <div class="radio-card">
+                        <input type="radio" name="gasCoverage" id="gasCoverageCalorOnly" value="Calor Gas Only">
+                        <label class="radio-card__label" for="gasCoverageCalorOnly">
+                            <span class="radio-card__dot"></span>
+                            <span class="radio-card__text">
+                                <span class="radio-card__title">Calor Gas Only</span>
+                                <span class="radio-card__desc">Restrict stock to Calor Gas only</span>
+                            </span>
                         </label>
                     </div>
                 </div>
 
-                <div class="subsection-label">Cylinder Sizes Available</div>
-                <div class="subsection-hint">Select all cylinder sizes you keep in stock</div>
+                <div class="subsection-label">Products Stocked (Linked to Shop)</div>
+                <div class="subsection-hint">Synced with the “Available at Stockists” product meta box and “Add Product to Stockists” bulk tool.</div>
+                <div class="product-tools">
+                    <button type="button" class="product-tools__btn" id="btnGasTypesSelectAll">Select all</button>
+                    <button type="button" class="product-tools__btn" id="btnGasTypesClearAll">Deselect all</button>
+                    <input type="search" class="product-tools__search" id="gasTypesSearch" placeholder="Search gases stocked" data-ui-control="true">
+                </div>
 
-                <div class="product-group">
-                    <div class="product-group__title">Propane</div>
-                    <div class="checkbox-grid">
-                        <div class="checkbox-card">
-                            <input type="checkbox" id="propane3_9" name="cylinderSizes" value="Propane 3.9kg">
-                            <label class="checkbox-card__label" for="propane3_9">
-                                <span class="checkbox-card__check"><svg viewBox="0 0 12 12"><path d="M2 6l3 3 5-5"/></svg></span>
-                                3.9kg
-                            </label>
-                        </div>
-                        <div class="checkbox-card">
-                            <input type="checkbox" id="propane6" name="cylinderSizes" value="Propane 6kg">
-                            <label class="checkbox-card__label" for="propane6">
-                                <span class="checkbox-card__check"><svg viewBox="0 0 12 12"><path d="M2 6l3 3 5-5"/></svg></span>
-                                6kg
-                            </label>
-                        </div>
-                        <div class="checkbox-card">
-                            <input type="checkbox" id="propane13" name="cylinderSizes" value="Propane 13kg">
-                            <label class="checkbox-card__label" for="propane13">
-                                <span class="checkbox-card__check"><svg viewBox="0 0 12 12"><path d="M2 6l3 3 5-5"/></svg></span>
-                                13kg
-                            </label>
-                        </div>
-                        <div class="checkbox-card">
-                            <input type="checkbox" id="propane19" name="cylinderSizes" value="Propane 19kg">
-                            <label class="checkbox-card__label" for="propane19">
-                                <span class="checkbox-card__check"><svg viewBox="0 0 12 12"><path d="M2 6l3 3 5-5"/></svg></span>
-                                19kg
-                            </label>
-                        </div>
-                        <div class="checkbox-card">
-                            <input type="checkbox" id="propane47" name="cylinderSizes" value="Propane 47kg">
-                            <label class="checkbox-card__label" for="propane47">
-                                <span class="checkbox-card__check"><svg viewBox="0 0 12 12"><path d="M2 6l3 3 5-5"/></svg></span>
-                                47kg
-                            </label>
-                        </div>
+                <div class="checkbox-grid" id="gasTypesGrid" style="margin-bottom: 28px;">
+                    <div class="checkbox-card">
+                        <input type="checkbox" id="gasHeliumCanisters" name="gasTypes" value="Helium Canisters">
+                        <label class="checkbox-card__label" for="gasHeliumCanisters">
+                            <span class="checkbox-card__check"><svg viewBox="0 0 12 12"><path d="M2 6l3 3 5-5"/></svg></span>
+                            Helium Canisters
+                        </label>
+                    </div>
+                    <div class="checkbox-card">
+                        <input type="checkbox" id="gasMigWelding" name="gasTypes" value="MIG Welding Gas">
+                        <label class="checkbox-card__label" for="gasMigWelding">
+                            <span class="checkbox-card__check"><svg viewBox="0 0 12 12"><path d="M2 6l3 3 5-5"/></svg></span>
+                            MIG Welding Gas
+                        </label>
+                    </div>
+                    <div class="checkbox-card">
+                        <input type="checkbox" id="gasTigWelding" name="gasTypes" value="TIG Welding Gas">
+                        <label class="checkbox-card__label" for="gasTigWelding">
+                            <span class="checkbox-card__check"><svg viewBox="0 0 12 12"><path d="M2 6l3 3 5-5"/></svg></span>
+                            TIG Welding Gas
+                        </label>
+                    </div>
+                    <div class="checkbox-card">
+                        <input type="checkbox" id="gasCo2Bottles" name="gasTypes" value="CO2 Bottles">
+                        <label class="checkbox-card__label" for="gasCo2Bottles">
+                            <span class="checkbox-card__check"><svg viewBox="0 0 12 12"><path d="M2 6l3 3 5-5"/></svg></span>
+                            CO2 Bottles
+                        </label>
+                    </div>
+                    <div class="checkbox-card">
+                        <input type="checkbox" id="gasBeerCellar" name="gasTypes" value="Beer & Cellar Gas">
+                        <label class="checkbox-card__label" for="gasBeerCellar">
+                            <span class="checkbox-card__check"><svg viewBox="0 0 12 12"><path d="M2 6l3 3 5-5"/></svg></span>
+                            Beer &amp; Cellar Gas
+                        </label>
+                    </div>
+                    <div class="checkbox-card">
+                        <input type="checkbox" id="gasDisposable" name="gasTypes" value="Disposable Gas Cylinders">
+                        <label class="checkbox-card__label" for="gasDisposable">
+                            <span class="checkbox-card__check"><svg viewBox="0 0 12 12"><path d="M2 6l3 3 5-5"/></svg></span>
+                            Disposable Gas Cylinders
+                        </label>
+                    </div>
+                    <div class="checkbox-card">
+                        <input type="checkbox" id="gasArgon" name="gasTypes" value="Argon Gas Bottles">
+                        <label class="checkbox-card__label" for="gasArgon">
+                            <span class="checkbox-card__check"><svg viewBox="0 0 12 12"><path d="M2 6l3 3 5-5"/></svg></span>
+                            Argon Gas Bottles
+                        </label>
+                    </div>
+                    <div class="checkbox-card">
+                        <input type="checkbox" id="gasCompressedAir" name="gasTypes" value="Compressed Air Gas Cylinders">
+                        <label class="checkbox-card__label" for="gasCompressedAir">
+                            <span class="checkbox-card__check"><svg viewBox="0 0 12 12"><path d="M2 6l3 3 5-5"/></svg></span>
+                            Compressed Air Gas Cylinders
+                        </label>
+                    </div>
+                    <div class="checkbox-card">
+                        <input type="checkbox" id="gasCalor" name="gasTypes" value="Calor Gas">
+                        <label class="checkbox-card__label" for="gasCalor">
+                            <span class="checkbox-card__check"><svg viewBox="0 0 12 12"><path d="M2 6l3 3 5-5"/></svg></span>
+                            Calor Gas
+                        </label>
+                    </div>
+                    <div class="checkbox-card">
+                        <input type="checkbox" id="gasNitrogen" name="gasTypes" value="Nitrogen Bottles">
+                        <label class="checkbox-card__label" for="gasNitrogen">
+                            <span class="checkbox-card__check"><svg viewBox="0 0 12 12"><path d="M2 6l3 3 5-5"/></svg></span>
+                            Nitrogen Bottles
+                        </label>
+                    </div>
+                    <div class="checkbox-card">
+                        <input type="checkbox" id="gasOxyfuel" name="gasTypes" value="Oxyfuel Gas">
+                        <label class="checkbox-card__label" for="gasOxyfuel">
+                            <span class="checkbox-card__check"><svg viewBox="0 0 12 12"><path d="M2 6l3 3 5-5"/></svg></span>
+                            Oxyfuel Gas
+                        </label>
                     </div>
                 </div>
 
-                <div class="product-group">
-                    <div class="product-group__title">Butane</div>
-                    <div class="checkbox-grid">
-                        <div class="checkbox-card">
-                            <input type="checkbox" id="butane4_5" name="cylinderSizes" value="Butane 4.5kg">
-                            <label class="checkbox-card__label" for="butane4_5">
-                                <span class="checkbox-card__check"><svg viewBox="0 0 12 12"><path d="M2 6l3 3 5-5"/></svg></span>
-                                4.5kg
-                            </label>
-                        </div>
-                        <div class="checkbox-card">
-                            <input type="checkbox" id="butane7" name="cylinderSizes" value="Butane 7kg">
-                            <label class="checkbox-card__label" for="butane7">
-                                <span class="checkbox-card__check"><svg viewBox="0 0 12 12"><path d="M2 6l3 3 5-5"/></svg></span>
-                                7kg
-                            </label>
-                        </div>
-                        <div class="checkbox-card">
-                            <input type="checkbox" id="butane12" name="cylinderSizes" value="Butane 12kg">
-                            <label class="checkbox-card__label" for="butane12">
-                                <span class="checkbox-card__check"><svg viewBox="0 0 12 12"><path d="M2 6l3 3 5-5"/></svg></span>
-                                12kg
-                            </label>
-                        </div>
-                        <div class="checkbox-card">
-                            <input type="checkbox" id="butane15" name="cylinderSizes" value="Butane 15kg">
-                            <label class="checkbox-card__label" for="butane15">
-                                <span class="checkbox-card__check"><svg viewBox="0 0 12 12"><path d="M2 6l3 3 5-5"/></svg></span>
-                                15kg
-                            </label>
-                        </div>
-                    </div>
-                </div>
+                <div class="subsection-label">Cylinder Size</div>
+                <div class="subsection-hint">Select all cylinder sizes available</div>
 
-                <div class="product-group">
-                    <div class="product-group__title">Patio Gas</div>
-                    <div class="checkbox-grid">
-                        <div class="checkbox-card">
-                            <input type="checkbox" id="patio5" name="cylinderSizes" value="Patio 5kg">
-                            <label class="checkbox-card__label" for="patio5">
-                                <span class="checkbox-card__check"><svg viewBox="0 0 12 12"><path d="M2 6l3 3 5-5"/></svg></span>
-                                5kg
-                            </label>
-                        </div>
-                        <div class="checkbox-card">
-                            <input type="checkbox" id="patio13" name="cylinderSizes" value="Patio 13kg">
-                            <label class="checkbox-card__label" for="patio13">
-                                <span class="checkbox-card__check"><svg viewBox="0 0 12 12"><path d="M2 6l3 3 5-5"/></svg></span>
-                                13kg
-                            </label>
-                        </div>
+                <div class="checkbox-grid" style="margin-bottom: 6px;">
+                    <div class="checkbox-card">
+                        <input type="checkbox" id="size1_5kg" name="cylinderSizes" value="1.5kg">
+                        <label class="checkbox-card__label" for="size1_5kg">
+                            <span class="checkbox-card__check"><svg viewBox="0 0 12 12"><path d="M2 6l3 3 5-5"/></svg></span>
+                            1.5kg
+                        </label>
+                    </div>
+                    <div class="checkbox-card">
+                        <input type="checkbox" id="size2l" name="cylinderSizes" value="2L">
+                        <label class="checkbox-card__label" for="size2l">
+                            <span class="checkbox-card__check"><svg viewBox="0 0 12 12"><path d="M2 6l3 3 5-5"/></svg></span>
+                            2L
+                        </label>
+                    </div>
+                    <div class="checkbox-card">
+                        <input type="checkbox" id="size3_15kg" name="cylinderSizes" value="3.15kg">
+                        <label class="checkbox-card__label" for="size3_15kg">
+                            <span class="checkbox-card__check"><svg viewBox="0 0 12 12"><path d="M2 6l3 3 5-5"/></svg></span>
+                            3.15kg
+                        </label>
+                    </div>
+                    <div class="checkbox-card">
+                        <input type="checkbox" id="size4_2l" name="cylinderSizes" value="4.2L">
+                        <label class="checkbox-card__label" for="size4_2l">
+                            <span class="checkbox-card__check"><svg viewBox="0 0 12 12"><path d="M2 6l3 3 5-5"/></svg></span>
+                            4.2L
+                        </label>
+                    </div>
+                    <div class="checkbox-card">
+                        <input type="checkbox" id="size6_35kg" name="cylinderSizes" value="6.35kg">
+                        <label class="checkbox-card__label" for="size6_35kg">
+                            <span class="checkbox-card__check"><svg viewBox="0 0 12 12"><path d="M2 6l3 3 5-5"/></svg></span>
+                            6.35kg
+                        </label>
+                    </div>
+                    <div class="checkbox-card">
+                        <input type="checkbox" id="size9_4l" name="cylinderSizes" value="9.4L">
+                        <label class="checkbox-card__label" for="size9_4l">
+                            <span class="checkbox-card__check"><svg viewBox="0 0 12 12"><path d="M2 6l3 3 5-5"/></svg></span>
+                            9.4L
+                        </label>
+                    </div>
+                    <div class="checkbox-card">
+                        <input type="checkbox" id="size10l" name="cylinderSizes" value="10L">
+                        <label class="checkbox-card__label" for="size10l">
+                            <span class="checkbox-card__check"><svg viewBox="0 0 12 12"><path d="M2 6l3 3 5-5"/></svg></span>
+                            10L
+                        </label>
+                    </div>
+                    <div class="checkbox-card">
+                        <input type="checkbox" id="size15kg" name="cylinderSizes" value="15kg">
+                        <label class="checkbox-card__label" for="size15kg">
+                            <span class="checkbox-card__check"><svg viewBox="0 0 12 12"><path d="M2 6l3 3 5-5"/></svg></span>
+                            15kg
+                        </label>
+                    </div>
+                    <div class="checkbox-card">
+                        <input type="checkbox" id="size20l" name="cylinderSizes" value="20L">
+                        <label class="checkbox-card__label" for="size20l">
+                            <span class="checkbox-card__check"><svg viewBox="0 0 12 12"><path d="M2 6l3 3 5-5"/></svg></span>
+                            20L
+                        </label>
+                    </div>
+                    <div class="checkbox-card">
+                        <input type="checkbox" id="size34kg" name="cylinderSizes" value="34kg">
+                        <label class="checkbox-card__label" for="size34kg">
+                            <span class="checkbox-card__check"><svg viewBox="0 0 12 12"><path d="M2 6l3 3 5-5"/></svg></span>
+                            34kg
+                        </label>
+                    </div>
+                    <div class="checkbox-card">
+                        <input type="checkbox" id="size50l" name="cylinderSizes" value="50L">
+                        <label class="checkbox-card__label" for="size50l">
+                            <span class="checkbox-card__check"><svg viewBox="0 0 12 12"><path d="M2 6l3 3 5-5"/></svg></span>
+                            50L
+                        </label>
                     </div>
                 </div>
             </div>
 
             <!-- Section 6: Opening Hours -->
-            <div class="form-section">
+            <div class="form-section" id="section-opening-hours" data-section-label="Opening Hours" data-required-section="true">
                 <div class="section-header">
                     <div class="section-header__left">
                         <div class="section-number">06</div>
                         <h2 class="section-title">Opening Hours</h2>
                     </div>
-                    <span class="section-badge">Optional</span>
+                    <span class="section-badge">Required</span>
                 </div>
 
                 <div class="hours-preset">
@@ -1708,10 +2500,10 @@
                 </div>
 
                 <div class="hours-grid" id="hoursGrid">
-                    <div class="hours-row" data-day="mon">
+                    <div class="hours-row hours-row--closed" data-day="mon">
                         <span class="hours-row__day">Mon</span>
                         <label class="toggle hours-row__toggle">
-                            <input type="checkbox" checked data-hours-toggle>
+                            <input type="checkbox" data-hours-toggle>
                             <span class="toggle__track"></span>
                         </label>
                         <div class="hours-row__times">
@@ -1721,10 +2513,10 @@
                         </div>
                         <span class="hours-row__closed-label">Closed</span>
                     </div>
-                    <div class="hours-row" data-day="tue">
+                    <div class="hours-row hours-row--closed" data-day="tue">
                         <span class="hours-row__day">Tue</span>
                         <label class="toggle hours-row__toggle">
-                            <input type="checkbox" checked data-hours-toggle>
+                            <input type="checkbox" data-hours-toggle>
                             <span class="toggle__track"></span>
                         </label>
                         <div class="hours-row__times">
@@ -1734,10 +2526,10 @@
                         </div>
                         <span class="hours-row__closed-label">Closed</span>
                     </div>
-                    <div class="hours-row" data-day="wed">
+                    <div class="hours-row hours-row--closed" data-day="wed">
                         <span class="hours-row__day">Wed</span>
                         <label class="toggle hours-row__toggle">
-                            <input type="checkbox" checked data-hours-toggle>
+                            <input type="checkbox" data-hours-toggle>
                             <span class="toggle__track"></span>
                         </label>
                         <div class="hours-row__times">
@@ -1747,10 +2539,10 @@
                         </div>
                         <span class="hours-row__closed-label">Closed</span>
                     </div>
-                    <div class="hours-row" data-day="thu">
+                    <div class="hours-row hours-row--closed" data-day="thu">
                         <span class="hours-row__day">Thu</span>
                         <label class="toggle hours-row__toggle">
-                            <input type="checkbox" checked data-hours-toggle>
+                            <input type="checkbox" data-hours-toggle>
                             <span class="toggle__track"></span>
                         </label>
                         <div class="hours-row__times">
@@ -1760,10 +2552,10 @@
                         </div>
                         <span class="hours-row__closed-label">Closed</span>
                     </div>
-                    <div class="hours-row" data-day="fri">
+                    <div class="hours-row hours-row--closed" data-day="fri">
                         <span class="hours-row__day">Fri</span>
                         <label class="toggle hours-row__toggle">
-                            <input type="checkbox" checked data-hours-toggle>
+                            <input type="checkbox" data-hours-toggle>
                             <span class="toggle__track"></span>
                         </label>
                         <div class="hours-row__times">
@@ -1800,10 +2592,11 @@
                         <span class="hours-row__closed-label">Closed</span>
                     </div>
                 </div>
+                <div class="hours-error" id="hoursError">Select at least one open day in Opening Hours</div>
             </div>
 
             <!-- Section 7: Payment Methods -->
-            <div class="form-section">
+            <div class="form-section" id="section-payment-methods" data-section-label="Payment Methods" data-required-section="false">
                 <div class="section-header">
                     <div class="section-header__left">
                         <div class="section-number">07</div>
@@ -1858,7 +2651,7 @@
             </div>
 
             <!-- Section 8: Map Coordinates -->
-            <div class="form-section">
+            <div class="form-section" id="section-map-coordinates" data-section-label="Map Coordinates" data-required-section="true">
                 <div class="section-header">
                     <div class="section-header__left">
                         <div class="section-number">08</div>
@@ -1917,6 +2710,51 @@
                 </div>
             </div>
 
+            <template id="depotItemTemplate">
+                <div class="depot-item">
+                    <div class="depot-item__head">
+                        <span class="depot-item__title">Additional Location</span>
+                        <button type="button" class="depot-item__remove" data-action="remove-depot">Remove</button>
+                    </div>
+                    <div class="field-grid">
+                        <div class="field-row field-row--two">
+                            <div class="field">
+                                <label class="field__label">Location Name</label>
+                                <input type="text" class="field__input" data-depot-key="locationName" placeholder="e.g. North Depot">
+                            </div>
+                            <div class="field">
+                                <label class="field__label">Contact Phone</label>
+                                <input type="text" class="field__input" data-depot-key="phone" placeholder="e.g. 01234 567890">
+                            </div>
+                        </div>
+                        <div class="field">
+                            <label class="field__label">Address Line 1</label>
+                            <input type="text" class="field__input" data-depot-key="address1" placeholder="e.g. Unit 2, Industrial Estate">
+                        </div>
+                        <div class="field-row field-row--two">
+                            <div class="field">
+                                <label class="field__label">City / Town</label>
+                                <input type="text" class="field__input" data-depot-key="city" placeholder="e.g. Maidstone">
+                            </div>
+                            <div class="field">
+                                <label class="field__label">Postcode</label>
+                                <input type="text" class="field__input" data-depot-key="postcode" placeholder="e.g. ME14 1XX" style="text-transform: uppercase;">
+                            </div>
+                        </div>
+                        <div class="field-row field-row--two">
+                            <div class="field">
+                                <label class="field__label">Contact Email</label>
+                                <input type="email" class="field__input" data-depot-key="email" placeholder="e.g. depot@example.co.uk">
+                            </div>
+                            <div class="field">
+                                <label class="field__label">Service Area / Notes</label>
+                                <input type="text" class="field__input" data-depot-key="notes" placeholder="e.g. Covers Medway and surrounding area">
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </template>
+
             <!-- Submit -->
             <div class="form-submit">
                 <button type="submit" class="btn-submit" id="btnSubmit">
@@ -1954,11 +2792,48 @@
         'use strict';
 
         const STORAGE_KEY = 'adamsgas_stockists';
+        const DRAFT_KEY = 'adamsgas_stockist_draft_v1';
         const form = document.getElementById('stockistForm');
         const btnLookup = document.getElementById('btnLookup');
         const btnSubmit = document.getElementById('btnSubmit');
         const successOverlay = document.getElementById('successOverlay');
         const btnSuccessClose = document.getElementById('btnSuccessClose');
+        const completionPercentEl = document.getElementById('completionPercent');
+        const completionFillEl = document.getElementById('completionFill');
+        const requiredRemainingEl = document.getElementById('requiredRemaining');
+        const btnNextRequired = document.getElementById('btnNextRequired');
+        const sectionJumpEl = document.getElementById('sectionJump');
+        const draftStatusEl = document.getElementById('draftStatus');
+        const hoursGridEl = document.getElementById('hoursGrid');
+        const hoursErrorEl = document.getElementById('hoursError');
+        const companyLogoInput = document.getElementById('companyLogo');
+        const companyLogoDataInput = document.getElementById('companyLogoData');
+        const companyLogoNameInput = document.getElementById('companyLogoName');
+        const logoPreviewEl = document.getElementById('logoPreview');
+        const logoPreviewImageEl = document.getElementById('logoPreviewImage');
+        const logoPreviewNameEl = document.getElementById('logoPreviewName');
+        const btnRemoveLogo = document.getElementById('btnRemoveLogo');
+        const gasTypesGridEl = document.getElementById('gasTypesGrid');
+        const gasTypesSearchEl = document.getElementById('gasTypesSearch');
+        const btnGasTypesSelectAll = document.getElementById('btnGasTypesSelectAll');
+        const btnGasTypesClearAll = document.getElementById('btnGasTypesClearAll');
+        const hasAdditionalLocationsInput = document.getElementById('hasAdditionalLocations');
+        const additionalLocationsField = document.getElementById('additionalLocationsField');
+        const depotListEl = document.getElementById('depotList');
+        const btnAddDepot = document.getElementById('btnAddDepot');
+        const depotItemTemplate = document.getElementById('depotItemTemplate');
+        const sectionEls = [...document.querySelectorAll('.form-section')];
+
+        const requiredFieldOrder = [
+            'companyName',
+            'email',
+            'phone',
+            'address1',
+            'city',
+            'postcode',
+            'latitude',
+            'longitude',
+        ];
 
         // ---- Field references ----
         const fields = {
@@ -1974,6 +2849,22 @@
             longitude:   document.getElementById('longitude'),
         };
 
+        const sectionMeta = sectionEls.map((el, index) => ({
+            el,
+            id: el.id || `section-${index + 1}`,
+            label: el.dataset.sectionLabel || el.querySelector('.section-title')?.textContent?.trim() || `Section ${index + 1}`,
+            required: el.dataset.requiredSection === 'true',
+        }));
+
+        const optionalSectionDefaults = new Map(
+            sectionMeta
+                .filter(meta => !meta.required)
+                .map(meta => [meta.id, serializeSectionState(meta.el)])
+        );
+
+        const sectionChips = new Map();
+        let draftSaveTimer = null;
+
         // ---- Validation rules ----
         const validators = {
             companyName: v => v.trim().length > 0,
@@ -1986,12 +2877,423 @@
             longitude:   v => { const n = parseFloat(v); return !isNaN(n) && n >= -180 && n <= 180; },
         };
 
+        function hasAtLeastOneOpenDay() {
+            return [...document.querySelectorAll('[data-hours-toggle]')].some(toggle => toggle.checked);
+        }
+
+        function setHoursError(isVisible) {
+            if (!hoursGridEl || !hoursErrorEl) return;
+            hoursGridEl.classList.toggle('hours-grid--error', isVisible);
+            hoursErrorEl.classList.toggle('hours-error--visible', isVisible);
+        }
+
+        function getMultiSelectValues(groupName) {
+            return [...document.querySelectorAll(`input[name="${groupName}"]:checked`)].map(option => option.value);
+        }
+
+        function setMultiSelectValues(groupName, values) {
+            const selected = new Set(Array.isArray(values) ? values : []);
+            document.querySelectorAll(`input[name="${groupName}"]`).forEach(option => {
+                option.checked = selected.has(option.value);
+            });
+            updateMultiSelectSummary(groupName);
+        }
+
+        function updateMultiSelectSummary(groupName) {
+            const root = document.getElementById(groupName);
+            if (!root) return;
+            const summary = root.querySelector('.multi-select__summary');
+            if (!summary) return;
+
+            const selected = getMultiSelectValues(groupName);
+            const placeholder = summary.dataset.placeholder || 'Select one or more options';
+
+            if (!selected.length) {
+                summary.textContent = placeholder;
+                summary.classList.add('is-placeholder');
+                return;
+            }
+
+            summary.classList.remove('is-placeholder');
+            summary.textContent = selected.length <= 2 ? selected.join(', ') : `${selected.length} selected`;
+        }
+
+        function clearLogoState() {
+            companyLogoInput.value = '';
+            companyLogoDataInput.value = '';
+            companyLogoNameInput.value = '';
+            logoPreviewImageEl.removeAttribute('src');
+            logoPreviewNameEl.textContent = '';
+            logoPreviewEl.style.display = 'none';
+        }
+
+        function applyLogoPreview(dataUrl, fileName) {
+            if (!dataUrl) {
+                clearLogoState();
+                return;
+            }
+            companyLogoDataInput.value = dataUrl;
+            companyLogoNameInput.value = fileName || '';
+            logoPreviewImageEl.src = dataUrl;
+            logoPreviewNameEl.textContent = fileName || 'Uploaded logo';
+            logoPreviewEl.style.display = 'flex';
+        }
+
+        function formatUkPostcode(value) {
+            const compact = (value || '').toUpperCase().replace(/\s+/g, '');
+            if (compact.length <= 3) return compact;
+            return compact.slice(0, -3) + ' ' + compact.slice(-3);
+        }
+
+        function filterGasTypeCards(query) {
+            if (!gasTypesGridEl) return;
+            const q = (query || '').trim().toLowerCase();
+            gasTypesGridEl.querySelectorAll('.checkbox-card').forEach(card => {
+                const label = card.querySelector('.checkbox-card__label');
+                const text = (label ? label.textContent : '').trim().toLowerCase();
+                const visible = !q || text.includes(q);
+                card.classList.toggle('checkbox-card--hidden', !visible);
+            });
+        }
+
+        function enforceGasCoverageRules() {
+            const coverage = document.querySelector('input[name="gasCoverage"]:checked')?.value || '';
+            let restrictedValues = null;
+            if (coverage === 'CO2') restrictedValues = ['CO2 Bottles'];
+            if (coverage === 'Calor Gas Only') restrictedValues = ['Calor Gas'];
+
+            const gasTypeInputs = [...document.querySelectorAll('input[name="gasTypes"]')];
+
+            if (restrictedValues) {
+                const allowed = new Set(restrictedValues);
+                gasTypeInputs.forEach(input => {
+                    const isAllowed = allowed.has(input.value);
+                    input.checked = isAllowed;
+                    input.disabled = true;
+                    const card = input.closest('.checkbox-card');
+                    if (card) card.classList.remove('checkbox-card--hidden');
+                });
+                if (gasTypesSearchEl) gasTypesSearchEl.value = '';
+            } else {
+                gasTypeInputs.forEach(input => {
+                    input.disabled = false;
+                });
+            }
+
+            if (btnGasTypesSelectAll) btnGasTypesSelectAll.disabled = !!restrictedValues;
+            if (btnGasTypesClearAll) btnGasTypesClearAll.disabled = !!restrictedValues;
+            if (gasTypesSearchEl) {
+                gasTypesSearchEl.disabled = !!restrictedValues;
+                filterGasTypeCards(restrictedValues ? '' : gasTypesSearchEl.value);
+            }
+        }
+
+        function updateAdditionalLocationsVisibility() {
+            if (!additionalLocationsField || !hasAdditionalLocationsInput) return;
+            additionalLocationsField.classList.toggle('conditional-field--visible', hasAdditionalLocationsInput.checked);
+        }
+
+        function collectDepotLocations() {
+            if (!depotListEl) return [];
+            return [...depotListEl.querySelectorAll('.depot-item')]
+                .map(item => {
+                    const get = (key) => (item.querySelector(`[data-depot-key="${key}"]`)?.value || '').trim();
+                    return {
+                        locationName: get('locationName'),
+                        address1: get('address1'),
+                        city: get('city'),
+                        postcode: formatUkPostcode(get('postcode')),
+                        phone: get('phone'),
+                        email: get('email'),
+                        notes: get('notes'),
+                    };
+                })
+                .filter(location => Object.values(location).some(Boolean));
+        }
+
+        function addDepotLocationItem(initialData = {}) {
+            if (!depotListEl || !depotItemTemplate) return null;
+            const fragment = depotItemTemplate.content.cloneNode(true);
+            const item = fragment.querySelector('.depot-item');
+            if (!item) return null;
+
+            const read = (key) => (initialData && typeof initialData[key] === 'string' ? initialData[key] : '');
+            item.querySelectorAll('[data-depot-key]').forEach(input => {
+                const key = input.dataset.depotKey;
+                if (!key) return;
+                input.value = key === 'postcode' ? formatUkPostcode(read(key)) : read(key);
+            });
+
+            const removeBtn = item.querySelector('[data-action="remove-depot"]');
+            if (removeBtn) {
+                removeBtn.addEventListener('click', () => {
+                    item.remove();
+                    scheduleDraftSave();
+                    refreshExperience();
+                });
+            }
+
+            depotListEl.appendChild(item);
+            return item;
+        }
+
+        function restoreDepotLocations(locations) {
+            if (!depotListEl) return;
+            depotListEl.innerHTML = '';
+            const list = Array.isArray(locations) ? locations : [];
+            list.forEach(location => addDepotLocationItem(location));
+            if (hasAdditionalLocationsInput && hasAdditionalLocationsInput.checked && !depotListEl.children.length) {
+                addDepotLocationItem();
+            }
+        }
+
         // ---- Clear error on input ----
         Object.keys(fields).forEach(key => {
             fields[key].addEventListener('input', () => {
                 clearFieldError(key);
             });
         });
+
+        fields.postcode.addEventListener('blur', () => {
+            fields.postcode.value = formatUkPostcode(fields.postcode.value);
+            refreshExperience();
+            scheduleDraftSave();
+        });
+
+        companyLogoInput.addEventListener('change', () => {
+            const file = companyLogoInput.files && companyLogoInput.files[0];
+            if (!file) {
+                clearLogoState();
+                scheduleDraftSave();
+                return;
+            }
+
+            const maxFileSizeBytes = 2 * 1024 * 1024;
+            if (file.size > maxFileSizeBytes) {
+                alert('Logo file is too large. Please use a file smaller than 2MB.');
+                clearLogoState();
+                scheduleDraftSave();
+                return;
+            }
+
+            const reader = new FileReader();
+            reader.onload = () => {
+                const dataUrl = typeof reader.result === 'string' ? reader.result : '';
+                applyLogoPreview(dataUrl, file.name);
+                scheduleDraftSave();
+                refreshExperience();
+            };
+            reader.readAsDataURL(file);
+        });
+
+        btnRemoveLogo.addEventListener('click', () => {
+            clearLogoState();
+            scheduleDraftSave();
+            refreshExperience();
+        });
+
+        if (hasAdditionalLocationsInput) {
+            hasAdditionalLocationsInput.addEventListener('change', () => {
+                updateAdditionalLocationsVisibility();
+                if (hasAdditionalLocationsInput.checked && depotListEl && !depotListEl.children.length) {
+                    addDepotLocationItem();
+                }
+                scheduleDraftSave();
+                refreshExperience();
+            });
+        }
+
+        if (btnAddDepot) {
+            btnAddDepot.addEventListener('click', () => {
+                addDepotLocationItem();
+                scheduleDraftSave();
+                refreshExperience();
+            });
+        }
+
+        if (depotListEl) {
+            depotListEl.addEventListener('focusin', (event) => {
+                const section = event.target.closest('.form-section');
+                if (section) setActiveSection(section);
+            });
+            depotListEl.addEventListener('input', () => {
+                scheduleDraftSave();
+                refreshExperience();
+            });
+            depotListEl.addEventListener('change', () => {
+                scheduleDraftSave();
+                refreshExperience();
+            });
+        }
+
+        ['equipmentSales', 'otherGasesSupplied'].forEach(groupName => {
+            document.querySelectorAll(`input[name="${groupName}"]`).forEach(input => {
+                input.addEventListener('change', () => {
+                    updateMultiSelectSummary(groupName);
+                });
+            });
+        });
+
+        document.querySelectorAll('.multi-select').forEach(dropdown => {
+            dropdown.addEventListener('toggle', () => {
+                if (!dropdown.open) return;
+                document.querySelectorAll('.multi-select').forEach(other => {
+                    if (other !== dropdown) other.removeAttribute('open');
+                });
+            });
+        });
+
+        document.addEventListener('click', (event) => {
+            document.querySelectorAll('.multi-select[open]').forEach(dropdown => {
+                if (!dropdown.contains(event.target)) {
+                    dropdown.removeAttribute('open');
+                }
+            });
+        });
+
+        function getControlTrackingId(el, index) {
+            const explicitId = el.name || el.id;
+            if (explicitId) return explicitId;
+
+            const row = el.closest('.hours-row');
+            if (row) {
+                const day = row.dataset.day || `row${index}`;
+                if (el.hasAttribute('data-hours-toggle')) return `hours-${day}-toggle`;
+                if (el.hasAttribute('data-open')) return `hours-${day}-open`;
+                if (el.hasAttribute('data-close')) return `hours-${day}-close`;
+            }
+
+            return `anon-control-${index}`;
+        }
+
+        function serializeSectionState(section) {
+            const state = [];
+            section.querySelectorAll('input, select, textarea').forEach((el, index) => {
+                if (el.dataset.uiControl === 'true') return;
+                const id = getControlTrackingId(el, index);
+                if (el.type === 'checkbox' || el.type === 'radio') {
+                    state.push(`${id}:${el.checked ? 1 : 0}`);
+                } else {
+                    state.push(`${id}:${el.value.trim()}`);
+                }
+            });
+            return state.join('|');
+        }
+
+        function sectionHasUserChanges(section) {
+            const defaultState = optionalSectionDefaults.get(section.id);
+            if (!defaultState) return false;
+            return serializeSectionState(section) !== defaultState;
+        }
+
+        function requiredSectionComplete(section) {
+            if (section.id === 'section-opening-hours') {
+                return hasAtLeastOneOpenDay();
+            }
+
+            const requiredInputs = [...section.querySelectorAll('[required]')];
+            if (!requiredInputs.length) return true;
+            return requiredInputs.every(input => {
+                const key = Object.keys(fields).find(fieldKey => fields[fieldKey] === input);
+                if (key && validators[key]) return validators[key](input.value);
+                return input.value.trim().length > 0;
+            });
+        }
+
+        function updateDraftStatus(text) {
+            if (!draftStatusEl) return;
+            draftStatusEl.textContent = text;
+        }
+
+        function setActiveSection(section) {
+            if (!section) return;
+            sectionEls.forEach(el => el.classList.toggle('form-section--active', el === section));
+            sectionChips.forEach((chip, id) => {
+                chip.classList.toggle('is-active', id === section.id);
+            });
+        }
+
+        function updateSectionStateUI() {
+            sectionMeta.forEach(meta => {
+                const complete = meta.required ? requiredSectionComplete(meta.el) : sectionHasUserChanges(meta.el);
+                meta.el.classList.toggle('form-section--done', complete);
+
+                const chip = sectionChips.get(meta.id);
+                if (!chip) return;
+                chip.classList.toggle('is-complete', complete);
+                chip.classList.toggle('is-required', meta.required);
+            });
+        }
+
+        function updateProgressUI() {
+            const completedRequiredFields = requiredFieldOrder.filter(key => validators[key](fields[key].value)).length;
+            const openingHoursComplete = hasAtLeastOneOpenDay() ? 1 : 0;
+            const completedRequired = completedRequiredFields + openingHoursComplete;
+            const totalRequired = requiredFieldOrder.length + 1;
+            const remaining = totalRequired - completedRequired;
+            const pct = Math.round((completedRequired / totalRequired) * 100);
+
+            completionPercentEl.textContent = `${pct}%`;
+            completionFillEl.style.width = `${pct}%`;
+            requiredRemainingEl.textContent = String(remaining);
+
+            if (remaining > 0) {
+                btnNextRequired.textContent = `Jump to next required field (${remaining} left)`;
+            } else {
+                btnNextRequired.textContent = 'All required complete - review & submit';
+            }
+        }
+
+        function refreshExperience() {
+            updateProgressUI();
+            updateSectionStateUI();
+        }
+
+        function focusAndRevealField(input) {
+            if (!input) return;
+            const section = input.closest('.form-section');
+            if (section) setActiveSection(section);
+            input.scrollIntoView({ behavior: 'smooth', block: 'center' });
+            input.focus({ preventScroll: true });
+            input.classList.add('field__input--spotlight');
+            setTimeout(() => input.classList.remove('field__input--spotlight'), 950);
+        }
+
+        function jumpToNextRequiredField() {
+            const nextMissingKey = requiredFieldOrder.find(key => !validators[key](fields[key].value));
+            if (nextMissingKey) {
+                focusAndRevealField(fields[nextMissingKey]);
+            } else if (!hasAtLeastOneOpenDay()) {
+                setActiveSection(document.getElementById('section-opening-hours'));
+                document.getElementById('section-opening-hours').scrollIntoView({ behavior: 'smooth', block: 'start' });
+                const firstHoursToggle = document.querySelector('#section-opening-hours [data-hours-toggle]');
+                if (firstHoursToggle) {
+                    firstHoursToggle.focus({ preventScroll: true });
+                    firstHoursToggle.classList.add('field__input--spotlight');
+                    setTimeout(() => firstHoursToggle.classList.remove('field__input--spotlight'), 950);
+                }
+            } else {
+                const submitSection = document.querySelector('.form-submit');
+                submitSection.scrollIntoView({ behavior: 'smooth', block: 'center' });
+                btnSubmit.focus({ preventScroll: true });
+            }
+        }
+
+        function buildSectionJump() {
+            sectionMeta.forEach((meta, index) => {
+                const chip = document.createElement('button');
+                chip.type = 'button';
+                chip.className = 'experience-chip';
+                chip.textContent = `${String(index + 1).padStart(2, '0')} ${meta.label}`;
+                chip.setAttribute('aria-label', `Go to ${meta.label}`);
+                chip.addEventListener('click', () => {
+                    meta.el.scrollIntoView({ behavior: 'smooth', block: 'start' });
+                    setActiveSection(meta.el);
+                });
+                sectionJumpEl.appendChild(chip);
+                sectionChips.set(meta.id, chip);
+            });
+        }
 
         function setFieldError(fieldName) {
             const input = fields[fieldName];
@@ -2022,16 +3324,168 @@
                 }
             });
 
-            if (firstError) {
-                firstError.scrollIntoView({ behavior: 'smooth', block: 'center' });
-                firstError.focus();
+            if (!hasAtLeastOneOpenDay()) {
+                setHoursError(true);
+                valid = false;
+                if (!firstError) {
+                    firstError = document.querySelector('#section-opening-hours [data-hours-toggle]');
+                }
+            } else {
+                setHoursError(false);
             }
 
+            if (firstError) {
+                focusAndRevealField(firstError);
+            }
+
+            refreshExperience();
             return valid;
+        }
+
+        function updateDeliveryVisibility() {
+            const deliveryToggle = document.getElementById('offersDelivery');
+            const deliveryRadiusField = document.getElementById('deliveryRadiusField');
+            deliveryRadiusField.classList.toggle('conditional-field--visible', deliveryToggle.checked);
+        }
+
+        function applyOpeningHours(hoursData) {
+            if (!hoursData || typeof hoursData !== 'object') return;
+            document.querySelectorAll('.hours-row').forEach(row => {
+                const day = row.dataset.day;
+                const toggle = row.querySelector('[data-hours-toggle]');
+                const openInput = row.querySelector('[data-open]');
+                const closeInput = row.querySelector('[data-close]');
+                const entry = hoursData[day];
+
+                if (!entry) return;
+
+                if (entry.closed) {
+                    toggle.checked = false;
+                    row.classList.add('hours-row--closed');
+                    return;
+                }
+
+                toggle.checked = true;
+                row.classList.remove('hours-row--closed');
+                if (entry.open) openInput.value = entry.open;
+                if (entry.close) closeInput.value = entry.close;
+            });
+        }
+
+        function collectDraftData() {
+            return {
+                savedAt: new Date().toISOString(),
+                fields: Object.fromEntries(Object.entries(fields).map(([key, el]) => [key, el.value])),
+                businessType: document.getElementById('businessType').value,
+                website: document.getElementById('website').value,
+                companyLogoData: companyLogoDataInput.value,
+                companyLogoName: companyLogoNameInput.value,
+                offersDelivery: document.getElementById('offersDelivery').checked,
+                deliveryRadius: document.getElementById('deliveryRadius').value,
+                offersCollection: document.getElementById('offersCollection').checked,
+                hasAdditionalLocations: hasAdditionalLocationsInput ? hasAdditionalLocationsInput.checked : false,
+                depotLocations: collectDepotLocations(),
+                equipmentSales: getMultiSelectValues('equipmentSales'),
+                otherGasesSupplied: getMultiSelectValues('otherGasesSupplied'),
+                pricingModel: document.querySelector('input[name="pricingModel"]:checked')?.value || '',
+                gasCoverage: document.querySelector('input[name="gasCoverage"]:checked')?.value || '',
+                gasTypes: [...document.querySelectorAll('input[name="gasTypes"]:checked')].map(cb => cb.value),
+                cylinderSizes: [...document.querySelectorAll('input[name="cylinderSizes"]:checked')].map(cb => cb.value),
+                paymentMethods: [...document.querySelectorAll('input[name="paymentMethods"]:checked')].map(cb => cb.value),
+                openingHours: collectOpeningHours(),
+            };
+        }
+
+        function saveDraft() {
+            const draft = collectDraftData();
+            localStorage.setItem(DRAFT_KEY, JSON.stringify(draft));
+            const savedTime = new Date(draft.savedAt).toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' });
+            updateDraftStatus(`Draft saved at ${savedTime}`);
+        }
+
+        function scheduleDraftSave() {
+            clearTimeout(draftSaveTimer);
+            draftSaveTimer = setTimeout(saveDraft, 260);
+        }
+
+        function clearDraft(message) {
+            localStorage.removeItem(DRAFT_KEY);
+            updateDraftStatus(message || 'Draft not saved yet');
+        }
+
+        function restoreDraftIfAny() {
+            const raw = localStorage.getItem(DRAFT_KEY);
+            if (!raw) {
+                updateDraftStatus('Draft not saved yet');
+                return;
+            }
+
+            try {
+                const draft = JSON.parse(raw);
+                if (!draft || typeof draft !== 'object') {
+                    clearDraft('Draft not saved yet');
+                    return;
+                }
+
+                Object.entries(draft.fields || {}).forEach(([key, value]) => {
+                    if (!fields[key]) return;
+                    fields[key].value = value || '';
+                });
+
+                if (typeof draft.businessType === 'string') {
+                    document.getElementById('businessType').value = draft.businessType;
+                }
+                if (typeof draft.website === 'string') {
+                    document.getElementById('website').value = draft.website;
+                }
+
+                document.getElementById('offersDelivery').checked = !!draft.offersDelivery;
+                document.getElementById('deliveryRadius').value = draft.deliveryRadius || '';
+                document.getElementById('offersCollection').checked = !!draft.offersCollection;
+                if (hasAdditionalLocationsInput) {
+                    hasAdditionalLocationsInput.checked = !!draft.hasAdditionalLocations;
+                }
+                restoreDepotLocations(draft.depotLocations);
+                updateAdditionalLocationsVisibility();
+                setMultiSelectValues('equipmentSales', draft.equipmentSales);
+                setMultiSelectValues('otherGasesSupplied', draft.otherGasesSupplied);
+                applyLogoPreview(draft.companyLogoData || '', draft.companyLogoName || '');
+
+                if (draft.pricingModel) {
+                    const radio = document.querySelector(`input[name="pricingModel"][value="${draft.pricingModel}"]`);
+                    if (radio) radio.checked = true;
+                }
+                if (draft.gasCoverage) {
+                    const gasCoverageRadio = document.querySelector(`input[name="gasCoverage"][value="${draft.gasCoverage}"]`);
+                    if (gasCoverageRadio) gasCoverageRadio.checked = true;
+                }
+
+                const applyCheckboxGroup = (name, values) => {
+                    const selected = new Set(Array.isArray(values) ? values : []);
+                    document.querySelectorAll(`input[name="${name}"]`).forEach(cb => {
+                        cb.checked = selected.has(cb.value);
+                    });
+                };
+
+                applyCheckboxGroup('gasTypes', draft.gasTypes);
+                applyCheckboxGroup('cylinderSizes', draft.cylinderSizes);
+                applyCheckboxGroup('paymentMethods', draft.paymentMethods);
+                enforceGasCoverageRules();
+                applyOpeningHours(draft.openingHours);
+
+                updateDeliveryVisibility();
+                const restoredAt = draft.savedAt
+                    ? new Date(draft.savedAt).toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' })
+                    : 'earlier';
+                updateDraftStatus(`Draft restored from ${restoredAt}`);
+            } catch (err) {
+                clearDraft('Draft was corrupted and has been reset');
+            }
         }
 
         // ---- Postcode Lookup ----
         btnLookup.addEventListener('click', async () => {
+            fields.postcode.value = formatUkPostcode(fields.postcode.value);
             const postcode = fields.postcode.value.trim().replace(/\s+/g, '');
             const successEl = document.getElementById('lookupSuccess');
             const errorEl = document.getElementById('lookupError');
@@ -2101,6 +3555,9 @@
                         });
                     }, 700);
 
+                    refreshExperience();
+                    scheduleDraftSave();
+
                 } else {
                     document.getElementById('lookupErrorText').textContent =
                         'Postcode not found. Please check and try again.';
@@ -2119,10 +3576,11 @@
 
         // ---- Delivery toggle: show/hide radius field ----
         const deliveryToggle = document.getElementById('offersDelivery');
-        const deliveryRadiusField = document.getElementById('deliveryRadiusField');
 
         deliveryToggle.addEventListener('change', () => {
-            deliveryRadiusField.classList.toggle('conditional-field--visible', deliveryToggle.checked);
+            updateDeliveryVisibility();
+            refreshExperience();
+            scheduleDraftSave();
         });
 
         // ---- Opening hours day toggles ----
@@ -2130,6 +3588,9 @@
             toggle.addEventListener('change', () => {
                 const row = toggle.closest('.hours-row');
                 row.classList.toggle('hours-row--closed', !toggle.checked);
+                setHoursError(false);
+                refreshExperience();
+                scheduleDraftSave();
             });
         });
 
@@ -2162,6 +3623,45 @@
                         closeInput.value = '17:00';
                     }
                 });
+                setHoursError(false);
+                refreshExperience();
+                scheduleDraftSave();
+            });
+        });
+
+        if (btnGasTypesSelectAll) {
+            btnGasTypesSelectAll.addEventListener('click', () => {
+                if (btnGasTypesSelectAll.disabled) return;
+                document.querySelectorAll('input[name="gasTypes"]').forEach(cb => {
+                    cb.checked = true;
+                });
+                refreshExperience();
+                scheduleDraftSave();
+            });
+        }
+
+        if (btnGasTypesClearAll) {
+            btnGasTypesClearAll.addEventListener('click', () => {
+                if (btnGasTypesClearAll.disabled) return;
+                document.querySelectorAll('input[name="gasTypes"]').forEach(cb => {
+                    cb.checked = false;
+                });
+                refreshExperience();
+                scheduleDraftSave();
+            });
+        }
+
+        if (gasTypesSearchEl) {
+            gasTypesSearchEl.addEventListener('input', () => {
+                filterGasTypeCards(gasTypesSearchEl.value);
+            });
+        }
+
+        document.querySelectorAll('input[name="gasCoverage"]').forEach(radio => {
+            radio.addEventListener('change', () => {
+                enforceGasCoverageRules();
+                scheduleDraftSave();
+                refreshExperience();
             });
         });
 
@@ -2211,11 +3711,17 @@
                 longitude:   fields.longitude.value.trim(),
                 businessType:    document.getElementById('businessType').value,
                 website:         document.getElementById('website').value.trim(),
+                companyLogoData: companyLogoDataInput.value || '',
+                companyLogoName: companyLogoNameInput.value || '',
                 offersDelivery:  document.getElementById('offersDelivery').checked,
                 deliveryRadius:  document.getElementById('deliveryRadius').value,
                 offersCollection: document.getElementById('offersCollection').checked,
-                offersExchange:  document.getElementById('offersExchange').checked,
+                hasAdditionalLocations: hasAdditionalLocationsInput ? hasAdditionalLocationsInput.checked : false,
+                depotLocations: hasAdditionalLocationsInput && hasAdditionalLocationsInput.checked ? collectDepotLocations() : [],
+                equipmentSales:  getMultiSelectValues('equipmentSales'),
+                otherGasesSupplied: getMultiSelectValues('otherGasesSupplied'),
                 pricingModel:    document.querySelector('input[name="pricingModel"]:checked')?.value || '',
+                gasCoverage:     document.querySelector('input[name="gasCoverage"]:checked')?.value || '',
                 gasTypes:        [...document.querySelectorAll('input[name="gasTypes"]:checked')].map(cb => cb.value),
                 cylinderSizes:   [...document.querySelectorAll('input[name="cylinderSizes"]:checked')].map(cb => cb.value),
                 openingHours:    collectOpeningHours(),
@@ -2226,6 +3732,7 @@
             const existing = JSON.parse(localStorage.getItem(STORAGE_KEY) || '[]');
             existing.push(entry);
             localStorage.setItem(STORAGE_KEY, JSON.stringify(existing));
+            clearDraft('Draft cleared after successful submission');
 
             // Show success
             successOverlay.classList.add('success-overlay--visible');
@@ -2244,22 +3751,38 @@
             // Reset toggles
             document.getElementById('offersDelivery').checked = false;
             document.getElementById('offersCollection').checked = true;
-            document.getElementById('offersExchange').checked = false;
-            deliveryRadiusField.classList.remove('conditional-field--visible');
+            if (hasAdditionalLocationsInput) {
+                hasAdditionalLocationsInput.checked = false;
+            }
+            if (depotListEl) {
+                depotListEl.innerHTML = '';
+            }
+            updateAdditionalLocationsVisibility();
+            setMultiSelectValues('equipmentSales', []);
+            setMultiSelectValues('otherGasesSupplied', []);
             // Reset pricing radio
             document.getElementById('pricingRRP').checked = true;
+            document.getElementById('gasCoverageAll').checked = true;
+            enforceGasCoverageRules();
             // Reset all checkboxes
             document.querySelectorAll('input[name="gasTypes"], input[name="cylinderSizes"], input[name="paymentMethods"]').forEach(cb => { cb.checked = false; });
-            // Reset hours to weekday defaults
+            if (gasTypesSearchEl) {
+                gasTypesSearchEl.value = '';
+                filterGasTypeCards('');
+            }
+            clearLogoState();
+            // Reset hours to all-closed defaults
             document.querySelectorAll('.hours-row').forEach(row => {
-                const day = row.dataset.day;
-                const isWeekday = ['mon','tue','wed','thu','fri'].includes(day);
                 const toggle = row.querySelector('[data-hours-toggle]');
-                toggle.checked = isWeekday;
-                row.classList.toggle('hours-row--closed', !isWeekday);
+                toggle.checked = false;
+                row.classList.add('hours-row--closed');
                 row.querySelector('[data-open]').value = '09:00';
                 row.querySelector('[data-close]').value = '17:00';
             });
+            setHoursError(false);
+            updateDeliveryVisibility();
+            refreshExperience();
+            clearDraft('Draft not saved yet');
             // Scroll to top
             window.scrollTo({ top: 0, behavior: 'smooth' });
         });
@@ -2270,6 +3793,49 @@
                 btnSuccessClose.click();
             }
         });
+
+        // ---- Interactive helper events ----
+        btnNextRequired.addEventListener('click', jumpToNextRequiredField);
+
+        form.querySelectorAll('input, select, textarea').forEach(control => {
+            if (control.dataset.uiControl === 'true') return;
+            control.addEventListener('focus', () => {
+                const section = control.closest('.form-section');
+                if (section) setActiveSection(section);
+            });
+
+            control.addEventListener('input', () => {
+                refreshExperience();
+                scheduleDraftSave();
+            });
+
+            control.addEventListener('change', () => {
+                refreshExperience();
+                scheduleDraftSave();
+            });
+        });
+
+        const sectionObserver = new IntersectionObserver((entries) => {
+            const visible = entries
+                .filter(entry => entry.isIntersecting)
+                .sort((a, b) => b.intersectionRatio - a.intersectionRatio)[0];
+            if (visible) setActiveSection(visible.target);
+        }, {
+            threshold: [0.2, 0.35, 0.5, 0.7],
+            rootMargin: '-15% 0px -45% 0px',
+        });
+
+        sectionEls.forEach(section => sectionObserver.observe(section));
+        buildSectionJump();
+        updateMultiSelectSummary('equipmentSales');
+        updateMultiSelectSummary('otherGasesSupplied');
+        updateDeliveryVisibility();
+        updateAdditionalLocationsVisibility();
+        enforceGasCoverageRules();
+        setHoursError(false);
+        restoreDraftIfAny();
+        refreshExperience();
+        setActiveSection(sectionEls[0]);
 
     })();
     </script>

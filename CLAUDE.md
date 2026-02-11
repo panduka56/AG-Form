@@ -10,7 +10,7 @@ Static stockist registration form and admin dashboard for Adams Gas. No framewor
 
 - **HTML5 / CSS3 / ES6+ JavaScript** — all inline within 2 HTML files
 - **Hosting**: Vercel (static deploy, no framework)
-- **Storage**: Browser `localStorage` (key: `adamsgas_stockists`)
+- **Storage**: Browser `localStorage` (`adamsgas_stockists` for submissions, `adamsgas_stockist_draft_v1` for form draft autosave)
 - **External API**: Postcodes.io (free UK postcode lookup, no key needed)
 - **Fonts**: Google Fonts (Outfit, Plus Jakarta Sans, JetBrains Mono)
 
@@ -20,6 +20,8 @@ Static stockist registration form and admin dashboard for Adams Gas. No framewor
 AG-Form/
   index.html      # Public registration form (8 sections)
   admin.html       # Password-protected admin panel
+  assets/
+    adamsgas-logo.svg # Shared navbar logo + favicon
   robots.txt       # Blocks all crawlers
   vercel.json      # Security headers + deploy config
   .vercel/         # Vercel project metadata (gitignored)
@@ -30,7 +32,8 @@ AG-Form/
 - **No build tools**: Everything is self-contained in HTML files. No npm, no bundler.
 - **No backend**: Data lives in localStorage. Each browser has its own data.
 - **Client-side auth**: Admin uses SHA-256 password hash checked via Web Crypto API. Session stored in `sessionStorage` (expires when tab closes).
-- **Brand colour `#FB5A12`**: The orange is the core brand identity — also hardcoded in SVG flame logos. Do not change without updating SVGs.
+- **Shared brand asset**: `assets/adamsgas-logo.svg` is used by both pages for navbar branding and favicon. Keep it local so branding does not depend on external hosting.
+- **Brand colour `#FB5A12`**: The orange is the core brand identity and should remain the primary accent.
 - **Warm neutral palette**: All grays have warm undertones (`#0C0A08`, `#2D2924`, etc.) to complement the orange. Keep this consistent.
 
 ## CSS Variable System
@@ -47,10 +50,18 @@ Each stockist entry stored in `localStorage` under key `adamsgas_stockists` has 
   address1, city, county, postcode, country,
   latitude, longitude,
   businessType, website,
-  offersDelivery, deliveryRadius, offersCollection, offersExchange,
+  companyLogoData, companyLogoName,
+  hasAdditionalLocations, // boolean
+  depotLocations: [       // optional extra service points
+    { locationName, address1, city, postcode, phone, email, notes }
+  ],
+  offersDelivery, deliveryRadius, offersCollection,
+  equipmentSales: [], // e.g. ["Welding equipment"]
+  otherGasesSupplied: [], // e.g. ["BOC", "Air Products"]
   pricingModel,
-  gasTypes: [],        // e.g. ["Propane", "Butane"]
-  cylinderSizes: [],   // e.g. ["Propane 13kg", "Butane 7kg"]
+  gasCoverage,         // "All Gases", "CO2", or "Calor Gas Only"
+  gasTypes: [],        // e.g. ["Helium Canisters", "CO2 Bottles"]
+  cylinderSizes: [],   // e.g. ["1.5kg", "10L", "50L"]
   openingHours: {},    // e.g. { mon: {open:"09:00", close:"17:00"}, sat: {closed:true} }
   paymentMethods: []   // e.g. ["Cash", "Card", "Contactless"]
 }
