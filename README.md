@@ -2,7 +2,9 @@
 
 Internal tool for registering and managing Adams Gas stockist locations. Stockists fill out a registration form; admins review submissions and export data as CSV.
 
-**Live URL**: https://ag-form.vercel.app
+**Live URLs**:
+- Production (WordPress): https://stockist.adamsgas.co.uk/ag-register/ and /ag-admin/
+- Standalone (Vercel): https://ag-form.vercel.app
 
 ---
 
@@ -26,15 +28,29 @@ This is a lightweight internal tool with 2 pages. Vanilla HTML keeps it zero-dep
 
 ```
 AG-Form/
-├── index.html        # Public stockist registration form
-├── admin.html        # Password-protected admin dashboard
+├── index.html        # Public stockist registration form (SOURCE OF TRUTH)
+├── admin.html        # Password-protected admin dashboard (SOURCE OF TRUTH)
 ├── assets/
 │   └── adamsgas-logo.svg  # Shared navbar logo + favicon
 ├── robots.txt        # Search engine block (Disallow: /)
 ├── vercel.json       # Deploy config + security headers
 ├── CLAUDE.md         # Claude Code project instructions
 ├── README.md         # This file
-└── .vercel/          # Vercel project metadata (gitignored)
+├── WP-LANDING-PAGE-HANDOFF.md  # WordPress integration handoff (completed)
+├── .vercel/          # Vercel project metadata (gitignored)
+└── wp-plugin/        # WordPress plugin for Hostinger deployment
+    └── ag-stockist-form/
+        ├── ag-stockist-form.php     # Plugin entry (registers page templates)
+        ├── templates/
+        │   ├── page-ag-register.php # Form template (standalone HTML)
+        │   └── page-ag-admin.php    # Admin template (standalone HTML)
+        └── assets/
+            ├── css/form.css         # Extracted from index.html
+            ├── css/admin.css        # Extracted from admin.html
+            ├── js/form.js           # Extracted from index.html
+            ├── js/admin-auth.js     # Auth gate from admin.html
+            ├── js/admin-panel.js    # Admin logic from admin.html
+            └── img/adamsgas-logo.svg
 ```
 
 ---
@@ -228,6 +244,22 @@ No build step. Vercel detects static files and serves them directly. Deploys in 
 
 Configure at https://vercel.com/panduka56s-projects/ag-form/settings/domains
 
+### WordPress (production)
+
+The form is deployed on `stockist.adamsgas.co.uk` via a custom WordPress plugin (`ag-stockist-form`). The plugin registers standalone page templates that output full HTML documents, bypassing the WP theme entirely.
+
+**Update process** (after changing source HTML files):
+
+1. Re-extract CSS/JS from `index.html` and `admin.html` into `wp-plugin/ag-stockist-form/assets/`
+2. Update template HTML body in `wp-plugin/ag-stockist-form/templates/`
+3. Upload via SCP:
+   ```bash
+   scp -P 65002 -r /Users/panduka/Sites/AG-Form/wp-plugin/ag-stockist-form u515844052@77.37.36.51:/home/u515844052/domains/adamsgas.co.uk/public_html/wp-content/plugins/
+   ```
+4. Purge LiteSpeed Cache if active
+
+See `WP-LANDING-PAGE-HANDOFF.md` for full WordPress environment details.
+
 ---
 
 ## Development
@@ -298,7 +330,8 @@ No JS changes needed — the `cylinderSizes` checkboxes are collected dynamicall
 
 ### Future Improvements (if needed)
 
-- **Backend storage**: Connect to Supabase or similar for shared, persistent data
+- **Backend storage**: Connect to Supabase, WordPress REST API, or custom post type for shared, persistent data
 - **Server-side auth**: Vercel Auth or Supabase Auth for proper access control
 - **Email notifications**: Notify admin when new stockists register
 - **Map preview**: Show a map pin preview based on the coordinates
+- **WP theme integration**: If desired, switch templates from standalone HTML to using `get_header()`/`get_footer()` for consistent site navigation
